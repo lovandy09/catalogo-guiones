@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo & Guiones — Randy & Daniela</title>
+<style>
+  :root {
+    --bg: #f6f3ee;
+    --bg-soft: #efeae2;
+    --bg-gradient: radial-gradient(circle at 12% 10%, rgba(168, 85, 247, 0.14) 0%, transparent 45%),
+                   radial-gradient(circle at 88% 18%, rgba(236, 72, 153, 0.10) 0%, transparent 45%),
+                   radial-gradient(circle at 50% 90%, rgba(139, 92, 246, 0.10) 0%, transparent 50%),
+                   #f6f3ee;
+    --panel: #ffffff;
+    --panel-warm: #fcfaf7;
+    --panel-hover: #f7f2fb;
+    --border: #e4ddd3;
+    --border-purple: #d8b4fe;
+    --text: #1f1b24;
+    --text-soft: #4a4352;
+    --muted: #786f82;
+    --accent: #7c3aed;
+    --accent-soft: #ede9fe;
+    --accent-dark: #5b21b6;
+    --gold: #d97706;
+    --gold-bg: #fef3c7;
+    --green: #059669;
+    --green-bg: #d1fae5;
+    --danger: #dc2626;
+    --purple: #9333ea;
+    --shadow-sm: 0 4px 14px rgba(45, 27, 78, 0.06);
+    --shadow-md: 0 12px 28px rgba(45, 27, 78, 0.09);
+    --shadow-lg: 0 20px 44px rgba(45, 27, 78, 0.14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body {
+    background: var(--bg-gradient);
+    background-attachment: fixed;
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ================= LOGIN SCREEN ================= */
+  .login-overlay {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at 20% 20%, #ede9fe 0%, #f6f3ee 55%, #e9d5ff 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    padding: 20px;
+  }
+  .login-card {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--border-purple);
+    border-radius: 24px;
+    padding: 36px 32px;
+    width: 100%;
+    max-width: 390px;
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+  }
+  .login-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #7c3aed, #a855f7);
+    color: #ffffff;
+    font-size: 1.45rem;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.28);
+  }
+  .login-card h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 6px; color: var(--text); }
+  .login-card p { color: var(--muted); font-size: 0.88rem; margin-bottom: 22px; }
+  .login-field { text-align: left; margin-bottom: 14px; }
+  .login-field label {
+    display: block;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-soft);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .login-field input {
+    width: 100%;
+    background: var(--panel-warm);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 11px 13px;
+    color: var(--text);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .login-field input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.14);
+  }
+  .login-btn {
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #7c3aed, #9333ea);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.96rem;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(124, 58, 237, 0.28);
+    transition: transform 0.12s, filter 0.15s;
+  }
+  .login-btn:hover { filter: brightness(1.06); }
+  .login-btn:active { transform: scale(0.99); }
+  .login-error {
+    margin-top: 12px;
+    color: var(--danger);
+    font-size: 0.84rem;
+    font-weight: 600;
+    min-height: 20px;
+  }
+
+  /* ================= TOP MINIMAL NAVBAR ================= */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(252, 250, 247, 0.86);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 8px rgba(5, 150, 105, 0.55);
+  }
+  .brand-dot.offline { background: var(--gold); box-shadow: 0 0 8px rgba(217, 119, 6, 0.55); }
+  .brand h1 { font-size: 1.05rem; font-weight: 900; letter-spacing: 0.3px; color: var(--text); }
+  .user-chip {
+    background: var(--accent-soft);
+    border: 1px solid var(--border-purple);
+    color: var(--accent-dark);
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 4px 11px;
+    border-radius: 999px;
+  }
+
+  .nav-search {
+    flex: 1;
+    max-width: 380px;
+    min-width: 200px;
+  }
+  .nav-search input {
+    width: 100%;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 8px 16px;
+    color: var(--text);
+    font-size: 0.88rem;
+    outline: none;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.03);
+    transition: all 0.15s;
+  }
+  .nav-search input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.14);
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    border: none;
+    border-radius: 999px;
+    padding: 8px 15px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s;
+  }
+  .btn:hover { filter: brightness(1.04); transform: translateY(-1px); }
+  .btn-edit {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .btn-edit:hover { border-color: var(--accent); color: var(--accent-dark); }
+  .btn-edit.active {
+    background: linear-gradient(90deg, #f59e0b, #d97706);
+    color: #ffffff;
+    border-color: #d97706;
+  }
+  .btn-add {
+    background: linear-gradient(90deg, #7c3aed, #9333ea);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.22);
+  }
+  .btn-green {
+    background: linear-gradient(90deg, #10b981, #059669);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.2);
+  }
+  .btn-ghost {
+    background: var(--panel);
+    color: var(--text-soft);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { color: var(--accent-dark); border-color: var(--border-purple); background: var(--accent-soft); }
+  .btn-danger {
+    background: #fee2e2;
+    color: var(--danger);
+    border: 1px solid #fca5a5;
+  }
+
+  /* ================= MAIN CATALOG VIEW ================= */
+  .catalog-container {
+    max-width: 1260px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 34px 24px 64px;
+  }
+  .catalog-header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .catalog-header h2 {
+    font-size: 1.85rem;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+  .catalog-underline {
+    width: 58px;
+    height: 4px;
+    background: linear-gradient(90deg, #7c3aed, #c084fc);
+    margin: 10px auto 18px;
+    border-radius: 999px;
+  }
+  .category-pills {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+  }
+  .cat-pill {
+    background: var(--panel);
+    color: var(--text-soft);
+    border: 1px solid var(--border);
+    padding: 7px 16px;
+    border-radius: 999px;
+    font-size: 0.81rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.15s;
+  }
+  .cat-pill:hover {
+    border-color: var(--border-purple);
+    color: var(--accent-dark);
+    background: var(--panel-hover);
+  }
+  .cat-pill.active {
+    background: linear-gradient(90deg, #7c3aed, #9333ea);
+    color: #ffffff;
+    border-color: #7c3aed;
+    box-shadow: 0 6px 16px rgba(124, 58, 237, 0.25);
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 24px;
+  }
+  .product-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: var(--shadow-md);
+  }
+  .product-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--border-purple);
+    box-shadow: var(--shadow-lg);
+  }
+  .card-img-wrap {
+    position: relative;
+    width: 100%;
+    height: 195px;
+    background: var(--bg-soft);
+    overflow: hidden;
+  }
+  .card-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.25s ease;
+  }
+  .product-card:hover .card-img-wrap img {
+    transform: scale(1.04);
+  }
+  .card-promo-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(6px);
+    color: var(--accent-dark);
+    border: 1px solid var(--border-purple);
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  }
+  .card-body {
+    padding: 18px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .card-title {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .card-prices {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  .price-normal-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+  .price-normal-val {
+    font-weight: 700;
+    color: var(--text-soft);
+  }
+  .price-discount-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.88rem;
+  }
+  .price-discount-label {
+    color: var(--accent-dark);
+    font-weight: 800;
+    font-size: 0.78rem;
+  }
+  .price-discount-val {
+    font-weight: 800;
+    color: var(--green);
+    font-size: 0.96rem;
+    text-align: right;
+  }
+  .card-cta {
+    margin-top: 4px;
+    width: 100%;
+    padding: 10px;
+    border-radius: 999px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.83rem;
+    font-weight: 800;
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .product-card:hover .card-cta {
+    background: linear-gradient(90deg, #7c3aed, #9333ea);
+    color: #ffffff;
+    border-color: #7c3aed;
+  }
+
+  /* ================= DETAIL VIEW + FLOATING TABS ================= */
+  .detail-container {
+    max-width: 1520px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 24px 60px;
+    display: none;
+  }
+  .detail-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .floating-tabs {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    padding: 5px;
+    border-radius: 999px;
+    gap: 5px;
+    box-shadow: var(--shadow-md);
+    margin: 0 auto;
+  }
+  .tab-pill {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 9px 20px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.18s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab-pill:hover { color: var(--text); background: var(--bg-soft); }
+  .tab-pill.active {
+    background: linear-gradient(90deg, #7c3aed, #9333ea);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.28);
+  }
+  .tab-pill.active.randy {
+    background: linear-gradient(90deg, #6d28d9, #4f46e5);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+  }
+  .tab-pill.active.daniela {
+    background: linear-gradient(90deg, #9333ea, #db2777);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(147, 51, 234, 0.28);
+  }
+
+  /* Product Sheet */
+  .hero-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px;
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-md);
+  }
+  .hero-card img {
+    width: 180px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+  }
+  .hero-info { flex: 1; min-width: 250px; }
+  .cat-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 8px;
+    color: #fff;
+  }
+  .hero-title { font-size: 1.75rem; font-weight: 900; margin-bottom: 6px; color: var(--text); }
+  .hero-func { font-size: 0.98rem; color: var(--text-soft); margin-bottom: 14px; line-height: 1.45; }
+  .price-pills-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .pill-unit {
+    background: var(--green-bg);
+    border: 1px solid #6ee7b7;
+    color: #065f46;
+    padding: 7px 14px;
+    border-radius: 11px;
+    font-weight: 800;
+    font-size: 1.02rem;
+  }
+  .pill-promo {
+    background: var(--accent-soft);
+    border: 1px solid var(--border-purple);
+    color: var(--accent-dark);
+    padding: 7px 14px;
+    border-radius: 11px;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  .grid-sections {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .info-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+  }
+  .info-box h3 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--accent-dark);
+    margin-bottom: 10px;
+    font-weight: 800;
+  }
+  .info-box pre {
+    white-space: pre-wrap;
+    font-family: inherit;
+    font-size: 0.93rem;
+    line-height: 1.55;
+    color: var(--text-soft);
+  }
+
+  /* ================= SCRIPT (RIGHT, WIDE) + CLIENT NOTEPAD (LEFT, SLIM) ================= */
+  .script-workspace {
+    display: grid;
+    grid-template-columns: 285px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  .notepad-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px 16px 18px;
+    position: sticky;
+    top: 80px;
+    box-shadow: var(--shadow-md);
+  }
+  .notepad-panel .panel-header {
+    margin-bottom: 11px;
+    padding-bottom: 9px;
+  }
+  .notepad-panel .panel-header h3 {
+    font-size: 0.95rem;
+    color: var(--accent-dark);
+  }
+  .note-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .note-row {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .note-row label {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--text-soft);
+  }
+  .note-row input {
+    width: 100%;
+    background: var(--panel-warm);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 10px;
+    color: var(--text);
+    font-size: 0.85rem;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .note-row input:focus {
+    border-color: var(--accent);
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+  }
+  .notepad-actions {
+    display: flex;
+    gap: 7px;
+    margin-top: 12px;
+  }
+  .notepad-actions .btn {
+    flex: 1;
+    justify-content: center;
+    padding: 7px 10px;
+    font-size: 0.78rem;
+  }
+
+  .script-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow-md);
+    min-width: 0;
+  }
+  .panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .panel-header h3 {
+    font-size: 1.08rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Rich Text Toolbar for Script */
+  .rich-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-bottom: none;
+    border-radius: 13px 13px 0 0;
+    padding: 8px 10px;
+  }
+  .toolbar-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding-right: 8px;
+    border-right: 1px solid var(--border);
+  }
+  .toolbar-group:last-child { border-right: none; padding-right: 0; }
+  .tb-btn {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 7px;
+    padding: 5px 9px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.12s;
+  }
+  .tb-btn:hover {
+    background: var(--accent-soft);
+    border-color: var(--border-purple);
+    color: var(--accent-dark);
+  }
+  .tb-select {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 7px;
+    padding: 5px 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    outline: none;
+    cursor: pointer;
+  }
+  .tb-color-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 3px 7px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-soft);
+    cursor: pointer;
+  }
+  .tb-color-label input[type="color"] {
+    width: 18px;
+    height: 18px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+  }
+  .hl-swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border: 1px solid rgba(0,0,0,0.18);
+    cursor: pointer;
+    transition: transform 0.1s;
+  }
+  .hl-swatch:hover { transform: scale(1.15); }
+
+  .script-display {
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.72;
+    color: var(--text);
+    background: var(--panel-warm);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 22px 24px;
+    min-height: 440px;
+    word-wrap: break-word;
+  }
+  .script-editor-rich {
+    width: 100%;
+    min-height: 440px;
+    background: #ffffff;
+    border: 1.5px solid var(--accent);
+    border-radius: 0 0 13px 13px;
+    padding: 22px 24px;
+    color: var(--text);
+    font-size: 1rem;
+    line-height: 1.72;
+    outline: none;
+    overflow-y: auto;
+    word-wrap: break-word;
+  }
+  .script-display h1, .script-editor-rich h1 { font-size: 1.55rem; font-weight: 900; margin: 10px 0 6px; color: var(--accent-dark); }
+  .script-display h2, .script-editor-rich h2 { font-size: 1.28rem; font-weight: 800; margin: 8px 0 5px; color: var(--text); }
+  .script-display h3, .script-editor-rich h3 { font-size: 1.1rem; font-weight: 800; margin: 6px 0 4px; color: var(--text-soft); }
+
+  /* ================= PRODUCT EDIT FORM ================= */
+  .edit-banner {
+    background: var(--gold-bg);
+    border: 1px solid #f59e0b;
+    color: #92400e;
+    padding: 13px 18px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .form-group {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: var(--shadow-sm);
+  }
+  .form-group label {
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    font-weight: 800;
+    color: var(--accent-dark);
+    letter-spacing: 0.4px;
+  }
+  .form-group input, .form-group textarea {
+    width: 100%;
+    background: var(--panel-warm);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 11px;
+    color: var(--text);
+    font-size: 0.92rem;
+    outline: none;
+  }
+  .form-group input:focus, .form-group textarea:focus {
+    border-color: var(--accent);
+    background: #ffffff;
+  }
+  .form-group textarea { min-height: 88px; resize: vertical; }
+
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: linear-gradient(90deg, #7c3aed, #9333ea);
+    color: #ffffff;
+    font-weight: 800;
+    padding: 11px 18px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+    z-index: 3000;
+  }
+  .toast.show { opacity: 1; }
+
+  @media (max-width: 920px) {
+    .script-workspace { grid-template-columns: 1fr; }
+    .notepad-panel { position: static; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== LOGIN MODAL ==================== -->
+<div class="login-overlay" id="loginOverlay">
+  <div class="login-card">
+    <div class="login-icon">R&D</div>
+    <h2>Acceso Privado</h2>
+    <p>Ingresa tu usuario y contraseña para entrar al catálogo y guiones.</p>
+    <form onsubmit="handleLogin(event)">
+      <div class="login-field">
+        <label>Nombre</label>
+        <input type="text" id="loginUser" placeholder="Randy o Daniela" autocomplete="username" required>
+      </div>
+      <div class="login-field">
+        <label>Contraseña</label>
+        <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="login-btn">Entrar</button>
+      <div class="login-error" id="loginError"></div>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== TOP MINIMAL NAVBAR ==================== -->
+<header>
+  <div class="brand" onclick="goHome()">
+    <span class="brand-dot" id="syncDot" title="Estado de sincronización"></span>
+    <h1>CATÁLOGO & GUIONES</h1>
+    <span class="user-chip" id="currentUserBadge">Invitado</span>
+  </div>
+
+  <div class="nav-search" id="navSearchWrap">
+    <input type="text" id="searchInput" placeholder="Buscar producto..." oninput="renderCatalog()">
+  </div>
+
+  <div class="nav-actions">
+    <button class="btn btn-edit" id="toggleEditBtn" onclick="toggleEditMode()">✏️ Modo Edición</button>
+    <button class="btn btn-add" onclick="createNewProduct()">➕ Nuevo Producto</button>
+    <button class="btn btn-ghost" onclick="logout()" title="Cerrar sesión">Salir</button>
+  </div>
+</header>
+
+<!-- ==================== VIEW 1: MAIN PRODUCT MENU ==================== -->
+<main class="catalog-container" id="catalogView">
+  <div class="catalog-header">
+    <h2>Nuestros Productos</h2>
+    <div class="catalog-underline"></div>
+    <div class="category-pills" id="categoryPills"></div>
+  </div>
+  <div class="cards-grid" id="cardsGrid"></div>
+</main>
+
+<!-- ==================== VIEW 2: DETAIL + FLOATING TABS ==================== -->
+<section class="detail-container" id="detailView">
+  <div class="detail-top-bar">
+    <button class="btn btn-ghost" onclick="goHome()">← Volver al menú</button>
+
+    <div class="floating-tabs">
+      <button class="tab-pill active" id="tabProducto" onclick="switchDetailTab('producto')">📦 Producto</button>
+      <button class="tab-pill randy" id="tabRandy" onclick="switchDetailTab('randy')">🎙️ Guion Randy</button>
+      <button class="tab-pill daniela" id="tabDaniela" onclick="switchDetailTab('daniela')">🎙️ Guion Daniela</button>
+    </div>
+
+    <div style="width: 110px;"></div>
+  </div>
+
+  <div id="detailContent"></div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<!-- Firebase SDK (compat para funcionamiento directo en HTML estático) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<script>
+// ============================================================================
+// 1. CONFIGURACIÓN DE ACCESO (MISMA CONTRASEÑA PARA TODOS LOS USUARIOS)
+// ============================================================================
+const SHARED_PASSWORD = "BNT98315%";
+const SESSION_DURATION_MS = 2 * 24 * 60 * 60 * 1000; // ~2 días (48 horas)
+
+const ALLOWED_USERS = {
+  "randy": { displayName: "Randy", password: SHARED_PASSWORD },
+  "daniela": { displayName: "Daniela", password: SHARED_PASSWORD }
+};
+
+// ============================================================================
+// 2. CONFIGURACIÓN DE FIREBASE REALTIME DATABASE (TIEMPO REAL)
+// ============================================================================
+const FIREBASE_DATABASE_URL = "https://api-store-5e379-default-rtdb.firebaseio.com/";
+
+const FIREBASE_CONFIG = {
+  apiKey: "",
+  authDomain: "",
+  databaseURL: FIREBASE_DATABASE_URL,
+  projectId: "",
+  storageBucket: "",
+  messagingSenderId: "",
+  appId: ""
+};
+
+const LOCAL_PRODUCTS_KEY = "rd_catalogo_productos_v1";
+const LOCAL_NOTES_KEY = "rd_client_notepad_v1";
+const SESSION_USER_KEY = "rd_logged_user_v1";
+
+const DEFAULT_PRODUCTS = [{"item": 1, "categoria": "Control de Peso", "nombre": "Thermo G Complex", "funcion": "Quemador de grasa y regulador del metabolismo.", "componentes": "• Capsaicina: Activa la termogénesis para quemar y expulsar grasa.\n• Té Verde: Acelera y regula el metabolismo.", "caracteristicas": "• Frasco con caja de cartón.\n• Contiene 60 cápsulas blandas de gel (suaves para el estómago).", "beneficios": "• Recuperación de la calidad de vida.\n• Aumento de autoestima y confianza.\n• Mejora en la percepción del entorno.", "ventajas": "• Sin efecto rebote.\n• Sin contraindicaciones.\n• 100% natural.", "uso": "• 1 cápsula en la mañana y 1 en la noche después de cenar.\n• No tomar con gaseosas, leche ni licor.", "condicion": "Sobrepeso / Metabolismo lento", "precio": 249, "promocion": "2x (mínimo $159)", "notas": "Tratamiento natural libre de químicos corrosivos; no requiere aprobación de la FDA.", "hex": "#e74c3c", "img_b64": "", "guion_randy": "Hola, ¿cómo estás? Te hablo sobre Thermo G Complex, diseñado para activar la termogénesis y apoyar tu metabolismo de forma natural.", "guion_daniela": "¡Hola! Qué gusto saludarte. Te cuento cómo funciona Thermo G Complex y cómo puedes aprovechar la promoción vigente."}];
+
+let dbRef = null;
+let isFirebaseConnected = false;
+let products = [];
+let selectedCategory = "Todos";
+let currentProductId = null;
+let currentDetailTab = "producto";
+let editMode = false;
+let currentUser = null;
+
+// ================= AUTHENTICATION =================
+function getSavedSessionUser() {
+  try {
+    const raw = localStorage.getItem(SESSION_USER_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || !parsed.displayName || !parsed.expiresAt) return null;
+    if (Date.now() > parsed.expiresAt) {
+      localStorage.removeItem(SESSION_USER_KEY);
+      return null;
+    }
+    return parsed.displayName;
+  } catch (e) {
+    return null;
+  }
+}
+
+function saveSessionUser(displayName) {
+  const payload = {
+    displayName,
+    expiresAt: Date.now() + SESSION_DURATION_MS
+  };
+  localStorage.setItem(SESSION_USER_KEY, JSON.stringify(payload));
+}
+
+function handleLogin(e) {
+  e.preventDefault();
+  const uInput = document.getElementById("loginUser").value.trim().toLowerCase();
+  const pInput = document.getElementById("loginPass").value;
+  const errEl = document.getElementById("loginError");
+
+  const userRecord = ALLOWED_USERS[uInput];
+  if (!userRecord || userRecord.password !== pInput) {
+    errEl.textContent = "Usuario o contraseña incorrectos.";
+    return;
+  }
+
+  errEl.textContent = "";
+  currentUser = userRecord.displayName;
+  saveSessionUser(currentUser);
+  applyLoggedInUI();
+}
+
+function applyLoggedInUI() {
+  document.getElementById("loginOverlay").style.display = "none";
+  document.getElementById("currentUserBadge").textContent = currentUser;
+  initAppData();
+}
+
+function logout() {
+  currentUser = null;
+  localStorage.removeItem(SESSION_USER_KEY);
+  document.getElementById("loginUser").value = "";
+  document.getElementById("loginPass").value = "";
+  document.getElementById("loginOverlay").style.display = "flex";
+}
+
+// ================= FIREBASE + LOCAL STORAGE SYNC =================
+function initAppData() {
+  const localData = localStorage.getItem(LOCAL_PRODUCTS_KEY);
+  products = localData ? JSON.parse(localData) : structuredClone(DEFAULT_PRODUCTS);
+  renderCategoryPills();
+  renderCatalog();
+
+  if (FIREBASE_CONFIG.databaseURL && FIREBASE_CONFIG.databaseURL.startsWith("http")) {
+    try {
+      if (!firebase.apps.length) {
+        firebase.initializeApp(FIREBASE_CONFIG);
+      }
+      dbRef = firebase.database().ref("catalogo_rd/productos");
+
+      dbRef.on("value", (snapshot) => {
+        isFirebaseConnected = true;
+        updateSyncDot(true);
+        const val = snapshot.val();
+        if (val) {
+          products = Array.isArray(val) ? val.filter(Boolean) : Object.values(val);
+          localStorage.setItem(LOCAL_PRODUCTS_KEY, JSON.stringify(products));
+        } else {
+          dbRef.set(products);
+        }
+        renderCategoryPills();
+        if (document.getElementById("detailView").style.display === "block") {
+          renderDetailView(false);
+        } else {
+          renderCatalog();
+        }
+      }, (err) => {
+        console.warn("Firebase offline/permisos:", err);
+        isFirebaseConnected = false;
+        updateSyncDot(false);
+      });
+    } catch (e) {
+      console.warn("Error iniciando Firebase:", e);
+      isFirebaseConnected = false;
+      updateSyncDot(false);
+    }
+  } else {
+    updateSyncDot(false);
+  }
+}
+
+function updateSyncDot(online) {
+  const dot = document.getElementById("syncDot");
+  if (!dot) return;
+  if (online) {
+    dot.classList.remove("offline");
+    dot.title = "Sincronizado en tiempo real con " + FIREBASE_DATABASE_URL;
+  } else {
+    dot.classList.add("offline");
+    dot.title = "Modo local (" + FIREBASE_DATABASE_URL + " sin conexión activa)";
+  }
+}
+
+function persistProducts(showMsg = true) {
+  localStorage.setItem(LOCAL_PRODUCTS_KEY, JSON.stringify(products));
+  if (dbRef && isFirebaseConnected) {
+    dbRef.set(products).catch(err => console.error("Error guardando en Firebase:", err));
+  }
+  if (showMsg) showToast("Cambios guardados");
+}
+
+// ================= NAVIGATION & VIEW MODES =================
+function goHome() {
+  currentProductId = null;
+  document.getElementById("detailView").style.display = "none";
+  document.getElementById("catalogView").style.display = "block";
+  document.getElementById("navSearchWrap").style.display = "block";
+  renderCategoryPills();
+  renderCatalog();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function openProduct(itemId, tab = "producto") {
+  currentProductId = Number(itemId);
+  currentDetailTab = tab;
+  document.getElementById("catalogView").style.display = "none";
+  document.getElementById("detailView").style.display = "block";
+  document.getElementById("navSearchWrap").style.display = "none";
+  updateFloatingTabButtons();
+  renderDetailView(true);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function switchDetailTab(tab) {
+  currentDetailTab = tab;
+  updateFloatingTabButtons();
+  renderDetailView(true);
+}
+
+function updateFloatingTabButtons() {
+  document.getElementById("tabProducto").classList.toggle("active", currentDetailTab === "producto");
+  document.getElementById("tabRandy").classList.toggle("active", currentDetailTab === "randy");
+  document.getElementById("tabDaniela").classList.toggle("active", currentDetailTab === "daniela");
+}
+
+function toggleEditMode() {
+  editMode = !editMode;
+  const btn = document.getElementById("toggleEditBtn");
+  btn.classList.toggle("active", editMode);
+  btn.textContent = editMode ? "✏️ Editando (Activo)" : "✏️ Modo Edición";
+  if (document.getElementById("detailView").style.display === "block") {
+    renderDetailView(true);
+  }
+  showToast(editMode ? "Modo edición activado" : "Modo lectura activado");
+}
+
+// ================= CATALOG RENDERING =================
+function renderCategoryPills() {
+  const cats = ["Todos", ...new Set(products.map(p => p.categoria).filter(Boolean))];
+  const container = document.getElementById("categoryPills");
+  container.innerHTML = cats.map(c => `
+    <button class="cat-pill ${selectedCategory === c ? "active" : ""}" onclick="selectCategory('${escapeAttr(c)}')">
+      ${escapeHtml(c)}
+    </button>
+  `).join("");
+}
+
+function selectCategory(cat) {
+  selectedCategory = cat;
+  renderCategoryPills();
+  renderCatalog();
+}
+
+function renderCatalog() {
+  const query = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+  const filtered = products.filter(p => {
+    const matchCat = selectedCategory === "Todos" || p.categoria === selectedCategory;
+    const matchText = !query ||
+      (p.nombre || "").toLowerCase().includes(query) ||
+      (p.categoria || "").toLowerCase().includes(query) ||
+      (p.funcion || "").toLowerCase().includes(query) ||
+      (p.condicion || "").toLowerCase().includes(query);
+    return matchCat && matchText;
+  });
+
+  const grid = document.getElementById("cardsGrid");
+  if (!filtered.length) {
+    grid.innerHTML = `<p style="color:var(--muted);grid-column:1/-1;text-align:center;padding:40px;">No se encontraron productos.</p>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(p => {
+    const imgSrc = p.img_b64 || makePlaceholderSvg(p.nombre, p.hex || "#7c3aed");
+    const unitPrice = p.precio ? `$${p.precio}` : "Consultar";
+    const promoText = p.promocion ? escapeHtml(p.promocion) : "Consultar promo";
+
+    return `
+      <div class="product-card" onclick="openProduct(${p.item}, 'producto')">
+        <div class="card-img-wrap">
+          <img src="${imgSrc}" alt="${escapeAttr(p.nombre)}">
+          ${p.promocion ? `<span class="card-promo-badge">🔥 Promo activa</span>` : ""}
+        </div>
+        <div class="card-body">
+          <div class="card-title">${escapeHtml(p.nombre)}</div>
+          <div class="card-prices">
+            <div class="price-normal-row">
+              <span>Precio normal:</span>
+              <span class="price-normal-val">${unitPrice}</span>
+            </div>
+            <div class="price-discount-row">
+              <span class="price-discount-label">Con descuento:</span>
+              <span class="price-discount-val">${promoText}</span>
+            </div>
+          </div>
+          <div class="card-cta">Ver información y guiones →</div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+// ================= DETAIL VIEW RENDERING =================
+function renderDetailView(forceRebuild = false) {
+  const prod = products.find(p => Number(p.item) === Number(currentProductId));
+  if (!prod) return goHome();
+
+  const container = document.getElementById("detailContent");
+
+  if (currentDetailTab === "producto") {
+    container.innerHTML = editMode ? buildProductEditForm(prod) : buildProductSheet(prod);
+  } else if (currentDetailTab === "randy") {
+    const activeEditor = container.querySelector('#scriptEditor_randy');
+    if (!forceRebuild && editMode && activeEditor && document.activeElement === activeEditor) {
+      return;
+    }
+    container.innerHTML = buildScriptWorkspace(prod, "randy", "Randy");
+    loadClientNotepad(prod.item);
+  } else if (currentDetailTab === "daniela") {
+    const activeEditor = container.querySelector('#scriptEditor_daniela');
+    if (!forceRebuild && editMode && activeEditor && document.activeElement === activeEditor) {
+      return;
+    }
+    container.innerHTML = buildScriptWorkspace(prod, "daniela", "Daniela");
+    loadClientNotepad(prod.item);
+  }
+}
+
+function buildProductSheet(p) {
+  const imgSrc = p.img_b64 || makePlaceholderSvg(p.nombre, p.hex || "#7c3aed");
+  const badgeColor = p.hex || "#7c3aed";
+  return `
+    <div class="hero-card">
+      <img src="${imgSrc}" alt="${escapeAttr(p.nombre)}">
+      <div class="hero-info">
+        <span class="cat-badge" style="background:${badgeColor}">${escapeHtml(p.categoria || "General")}</span>
+        <div class="hero-title">${escapeHtml(p.nombre)}</div>
+        <div class="hero-func">${escapeHtml(p.funcion || "")}</div>
+        <div class="price-pills-row">
+          <span class="pill-unit">Precio normal: $${p.precio ?? "—"}</span>
+          ${p.promocion ? `<span class="pill-promo">Con descuento: ${escapeHtml(p.promocion)}</span>` : ""}
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-sections">
+      <div class="info-box"><h3>🧪 Componentes</h3><pre>${escapeHtml(p.componentes || "—")}</pre></div>
+      <div class="info-box"><h3>📦 Características</h3><pre>${escapeHtml(p.caracteristicas || "—")}</pre></div>
+      <div class="info-box"><h3>✨ Beneficios</h3><pre>${escapeHtml(p.beneficios || "—")}</pre></div>
+      <div class="info-box"><h3>🛡️ Ventajas</h3><pre>${escapeHtml(p.ventajas || "—")}</pre></div>
+      <div class="info-box"><h3>🕒 Modo de Uso</h3><pre>${escapeHtml(p.uso || "—")}</pre></div>
+      <div class="info-box"><h3>🩺 Condición Objetivo</h3><pre>${escapeHtml(p.condicion || "—")}</pre></div>
+      <div class="info-box" style="grid-column: 1 / -1;"><h3>📝 Notas Clave</h3><pre>${escapeHtml(p.notas || "—")}</pre></div>
+    </div>
+  `;
+}
+
+function buildProductEditForm(p) {
+  return `
+    <div class="edit-banner">
+      <div><strong>Editando ficha de:</strong> ${escapeHtml(p.nombre)}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-green" onclick="saveProductForm(${p.item})">💾 Guardar Cambios</button>
+        <button class="btn btn-danger" onclick="deleteProduct(${p.item})">🗑️ Eliminar Producto</button>
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group"><label>Nombre del Producto</label><input id="f_nombre" value="${escapeAttr(p.nombre || "")}"></div>
+      <div class="form-group"><label>Categoría</label><input id="f_categoria" value="${escapeAttr(p.categoria || "")}"></div>
+      <div class="form-group"><label>Precio Normal ($)</label><input type="number" id="f_precio" value="${p.precio ?? ""}"></div>
+      <div class="form-group"><label>Promoción / Descuento</label><input id="f_promocion" value="${escapeAttr(p.promocion || "")}"></div>
+      <div class="form-group"><label>Condición Objetivo</label><input id="f_condicion" value="${escapeAttr(p.condicion || "")}"></div>
+      <div class="form-group"><label>Color Etiqueta (Hex)</label><input id="f_hex" value="${escapeAttr(p.hex || "#7c3aed")}"></div>
+      <div class="form-group" style="grid-column:1/-1"><label>Función Principal</label><textarea id="f_funcion">${escapeHtml(p.funcion || "")}</textarea></div>
+      <div class="form-group"><label>Componentes</label><textarea id="f_componentes">${escapeHtml(p.componentes || "")}</textarea></div>
+      <div class="form-group"><label>Características</label><textarea id="f_caracteristicas">${escapeHtml(p.caracteristicas || "")}</textarea></div>
+      <div class="form-group"><label>Beneficios</label><textarea id="f_beneficios">${escapeHtml(p.beneficios || "")}</textarea></div>
+      <div class="form-group"><label>Ventajas</label><textarea id="f_ventajas">${escapeHtml(p.ventajas || "")}</textarea></div>
+      <div class="form-group"><label>Modo de Uso</label><textarea id="f_uso">${escapeHtml(p.uso || "")}</textarea></div>
+      <div class="form-group" style="grid-column:1/-1"><label>Notas Clave</label><textarea id="f_notas">${escapeHtml(p.notas || "")}</textarea></div>
+      <div class="form-group" style="grid-column:1/-1">
+        <label>Imagen del Producto (Subir archivo)</label>
+        <input type="file" accept="image/*" onchange="handleImageUpload(event, ${p.item})">
+      </div>
+    </div>
+  `;
+}
+
+function saveProductForm(itemId) {
+  const idx = products.findIndex(p => Number(p.item) === Number(itemId));
+  if (idx === -1) return;
+
+  products[idx] = {
+    ...products[idx],
+    nombre: document.getElementById("f_nombre").value.trim(),
+    categoria: document.getElementById("f_categoria").value.trim(),
+    precio: Number(document.getElementById("f_precio").value) || 0,
+    promocion: document.getElementById("f_promocion").value.trim(),
+    condicion: document.getElementById("f_condicion").value.trim(),
+    hex: document.getElementById("f_hex").value.trim() || "#7c3aed",
+    funcion: document.getElementById("f_funcion").value,
+    componentes: document.getElementById("f_componentes").value,
+    caracteristicas: document.getElementById("f_caracteristicas").value,
+    beneficios: document.getElementById("f_beneficios").value,
+    ventajas: document.getElementById("f_ventajas").value,
+    uso: document.getElementById("f_uso").value,
+    notas: document.getElementById("f_notas").value
+  };
+
+  persistProducts(true);
+  editMode = false;
+  document.getElementById("toggleEditBtn").classList.remove("active");
+  document.getElementById("toggleEditBtn").textContent = "✏️ Modo Edición";
+  renderDetailView(true);
+}
+
+function handleImageUpload(event, itemId) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const idx = products.findIndex(p => Number(p.item) === Number(itemId));
+    if (idx !== -1) {
+      products[idx].img_b64 = e.target.result;
+      persistProducts(true);
+    }
+  };
+  reader.readAsDataURL(file);
+}
+
+function createNewProduct() {
+  const maxId = products.reduce((m, p) => Math.max(m, Number(p.item) || 0), 0);
+  const newProd = {
+    item: maxId + 1,
+    categoria: "General",
+    nombre: "Nuevo Producto",
+    funcion: "Describe la función principal del producto.",
+    componentes: "",
+    caracteristicas: "",
+    beneficios: "",
+    ventajas: "",
+    uso: "",
+    condicion: "",
+    precio: 0,
+    promocion: "",
+    notas: "",
+    hex: "#7c3aed",
+    img_b64: "",
+    guion_randy: "<p>Escribe aquí el guion de ventas de Randy...</p>",
+    guion_daniela: "<p>Escribe aquí el guion de ventas de Daniela...</p>"
+  };
+  products.push(newProd);
+  persistProducts(true);
+  editMode = true;
+  document.getElementById("toggleEditBtn").classList.add("active");
+  document.getElementById("toggleEditBtn").textContent = "✏️ Editando (Activo)";
+  openProduct(newProd.item, "producto");
+}
+
+function deleteProduct(itemId) {
+  if (!confirm("¿Seguro que deseas eliminar este producto?")) return;
+  products = products.filter(p => Number(p.item) !== Number(itemId));
+  persistProducts(true);
+  goHome();
+}
+
+// ================= SCRIPT WORKSPACE + CLIENT NOTEPAD =================
+function buildScriptWorkspace(prod, roleKey, roleLabel) {
+  const fieldName = roleKey === "randy" ? "guion_randy" : "guion_daniela";
+  const rawContent = prod[fieldName] || "";
+  const formattedHtml = formatScriptToHtml(rawContent);
+
+  return `
+    <div class="script-workspace">
+      <!-- LEFT (SLIM): CLIENT NOTEPAD -->
+      <aside class="notepad-panel">
+        <div class="panel-header">
+          <h3>📋 Datos del Cliente</h3>
+        </div>
+        <div class="note-grid">
+          <div class="note-row"><label>Nombre</label><input id="n_nombre" placeholder="Ej. Carlos Pérez"></div>
+          <div class="note-row"><label>Teléfono</label><input id="n_telefono" placeholder="Ej. +1 555..."></div>
+          <div class="note-row"><label>Ciudad / Estado</label><input id="n_ciudad" placeholder="Ej. Orlando, FL"></div>
+          <div class="note-row"><label>Dirección</label><input id="n_direccion" placeholder="Calle, apto, zip"></div>
+          <div class="note-row"><label>Producto / Promo</label><input id="n_promo" placeholder="Ej. 2x promo"></div>
+          <div class="note-row"><label>Método de Pago</label><input id="n_pago" placeholder="Tarjeta / Efectivo / Zelle"></div>
+          <div class="note-row"><label>Observación</label><input id="n_obs" placeholder="Horario entrega, nota..."></div>
+        </div>
+        <div class="notepad-actions">
+          <button class="btn btn-green" onclick="saveClientNotepad(${prod.item})">💾 Guardar</button>
+          <button class="btn btn-ghost" onclick="clearClientNotepad(${prod.item})">Limpiar</button>
+        </div>
+      </aside>
+
+      <!-- RIGHT (WIDE): SCRIPT VIEW / RICH EDITOR -->
+      <div class="script-panel">
+        <div class="panel-header">
+          <h3>🎙️ Guion de ${roleLabel} — ${escapeHtml(prod.nombre)}</h3>
+          ${editMode
+            ? `<button class="btn btn-green" onclick="saveScript('${roleKey}', ${prod.item})">💾 Guardar Guion</button>`
+            : `<span style="font-size:0.8rem;color:var(--muted);">Activa "Modo Edición" arriba para formatear o editar</span>`
+          }
+        </div>
+
+        ${editMode ? `
+          <div class="rich-toolbar">
+            <div class="toolbar-group">
+              <button type="button" class="tb-btn" onclick="execDocCmd('bold')" title="Negrita"><b>B</b></button>
+              <button type="button" class="tb-btn" onclick="execDocCmd('italic')" title="Cursiva"><i>I</i></button>
+              <button type="button" class="tb-btn" onclick="execDocCmd('underline')" title="Subrayado"><u>U</u></button>
+              <button type="button" class="tb-btn" onclick="execDocCmd('strikeThrough')" title="Tachado"><s>S</s></button>
+            </div>
+
+            <div class="toolbar-group">
+              <select class="tb-select" onchange="applyHeadingBlock(this.value); this.selectedIndex=0;" title="Título o párrafo">
+                <option value="">Estilo texto</option>
+                <option value="P">Párrafo normal</option>
+                <option value="H1">Título grande (H1)</option>
+                <option value="H2">Subtítulo (H2)</option>
+                <option value="H3">Encabezado (H3)</option>
+              </select>
+
+              <select class="tb-select" onchange="applyFontSizePx(this.value); this.selectedIndex=0;" title="Tamaño de letra">
+                <option value="">Tamaño</option>
+                <option value="14px">14px</option>
+                <option value="16px">16px</option>
+                <option value="18px">18px</option>
+                <option value="20px">20px</option>
+                <option value="24px">24px</option>
+              </select>
+            </div>
+
+            <div class="toolbar-group">
+              <label class="tb-color-label" title="Color de texto">
+                Color
+                <input type="color" value="#1f1b24" onchange="execDocCmd('foreColor', this.value)">
+              </label>
+
+              <span style="font-size:0.74rem;font-weight:700;color:var(--text-soft);">Resaltar:</span>
+              <button type="button" class="hl-swatch" style="background:#fef08a;" onclick="applyHighlight('#fef08a')" title="Amarillo"></button>
+              <button type="button" class="hl-swatch" style="background:#bbf7d0;" onclick="applyHighlight('#bbf7d0')" title="Verde"></button>
+              <button type="button" class="hl-swatch" style="background:#fbcfe8;" onclick="applyHighlight('#fbcfe8')" title="Rosa"></button>
+              <button type="button" class="hl-swatch" style="background:#ddd6fe;" onclick="applyHighlight('#ddd6fe')" title="Lila"></button>
+              <button type="button" class="tb-btn" onclick="applyHighlight('transparent')" title="Quitar resaltado">✕</button>
+            </div>
+
+            <div class="toolbar-group">
+              <button type="button" class="tb-btn" onclick="execDocCmd('insertUnorderedList')" title="Lista con viñetas">• Lista</button>
+              <button type="button" class="tb-btn" onclick="execDocCmd('removeFormat')" title="Limpiar formato">Limpiar</button>
+            </div>
+          </div>
+
+          <div id="scriptEditor_${roleKey}" class="script-editor-rich" contenteditable="true">${formattedHtml}</div>
+        ` : `
+          <div class="script-display">${formattedHtml || `<span style="color:var(--muted)">Sin guion registrado aún para ${roleLabel}.</span>`}</div>
+        `}
+      </div>
+    </div>
+  `;
+}
+
+function formatScriptToHtml(content) {
+  if (!content) return "";
+  const looksLikeHtml = /<\/?[a-z][\s\S]*>/i.test(content);
+  if (looksLikeHtml) return content;
+  return content
+    .split(/
+{2,}/)
+    .map(block => `<p>${escapeHtml(block).replace(/
+/g, "<br>")}</p>`)
+    .join("");
+}
+
+function execDocCmd(cmd, value = null) {
+  document.execCommand(cmd, false, value);
+}
+
+function applyHeadingBlock(tag) {
+  if (!tag) return;
+  document.execCommand("formatBlock", false, tag);
+}
+
+function applyFontSizePx(px) {
+  if (!px) return;
+  const sel = window.getSelection();
+  if (!sel || !sel.rangeCount) return;
+  const range = sel.getRangeAt(0);
+  if (range.collapsed) return;
+
+  const span = document.createElement("span");
+  span.style.fontSize = px;
+  try {
+    range.surroundContents(span);
+  } catch (e) {
+    document.execCommand("fontSize", false, "4");
+  }
+}
+
+function applyHighlight(color) {
+  try {
+    document.execCommand("hiliteColor", false, color);
+  } catch (e) {
+    document.execCommand("backColor", false, color);
+  }
+}
+
+function saveScript(roleKey, itemId) {
+  const editor = document.getElementById(`scriptEditor_${roleKey}`);
+  if (!editor) return;
+  const idx = products.findIndex(p => Number(p.item) === Number(itemId));
+  if (idx === -1) return;
+
+  const fieldName = roleKey === "randy" ? "guion_randy" : "guion_daniela";
+  products[idx][fieldName] = editor.innerHTML;
+  persistProducts(true);
+}
+
+// ================= CLIENT NOTEPAD (PER PRODUCT, LOCAL) =================
+const NOTE_FIELDS = ["nombre", "telefono", "ciudad", "direccion", "promo", "pago", "obs"];
+
+function getAllNotes() {
+  try {
+    return JSON.parse(localStorage.getItem(LOCAL_NOTES_KEY) || "{}");
+  } catch {
+    return {};
+  }
+}
+
+function loadClientNotepad(itemId) {
+  const all = getAllNotes();
+  const data = all[String(itemId)] || {};
+  NOTE_FIELDS.forEach(f => {
+    const el = document.getElementById(`n_${f}`);
+    if (el) el.value = data[f] || "";
+  });
+}
+
+function saveClientNotepad(itemId) {
+  const all = getAllNotes();
+  const data = {};
+  NOTE_FIELDS.forEach(f => {
+    const el = document.getElementById(`n_${f}`);
+    data[f] = el ? el.value.trim() : "";
+  });
+  all[String(itemId)] = data;
+  localStorage.setItem(LOCAL_NOTES_KEY, JSON.stringify(all));
+  showToast("Datos del cliente guardados");
+}
+
+function clearClientNotepad(itemId) {
+  NOTE_FIELDS.forEach(f => {
+    const el = document.getElementById(`n_${f}`);
+    if (el) el.value = "";
+  });
+  const all = getAllNotes();
+  delete all[String(itemId)];
+  localStorage.setItem(LOCAL_NOTES_KEY, JSON.stringify(all));
+  showToast("Bloc de cliente limpiado");
+}
+
+// ================= HELPERS =================
+function makePlaceholderSvg(title, hex) {
+  const safeHex = /^#[0-9a-fA-F]{6}$/.test(hex) ? hex : "#7c3aed";
+  const label = (title || "Producto").slice(0, 22);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260" viewBox="0 0 400 260">
+    <rect width="400" height="260" fill="#efeae2"/>
+    <circle cx="200" cy="105" r="46" fill="${safeHex}" opacity="0.18"/>
+    <text x="200" y="114" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="30" font-weight="800" fill="${safeHex}">${escapeSvgText(label.slice(0,2).toUpperCase())}</text>
+    <text x="200" y="178" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#2d2636">${escapeSvgText(label)}</text>
+  </svg>`;
+  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+}
+
+function escapeSvgText(str) {
+  return String(str).replace(/[<>&"]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c]));
+}
+
+function escapeHtml(str) {
+  return String(str ?? "").replace(/[&<>"']/g, m => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[m]));
+}
+
+function escapeAttr(str) {
+  return String(str ?? "").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+// Verificar si ya existe sesión válida (~2 días) al cargar la página
+window.addEventListener("DOMContentLoaded", () => {
+  const savedUser = getSavedSessionUser();
+  if (savedUser) {
+    currentUser = savedUser;
+    applyLoggedInUI();
+  }
+});
+</script>
+</body>
+</html>
