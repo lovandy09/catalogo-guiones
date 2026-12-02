@@ -1453,10 +1453,8 @@ function formatScriptToHtml(content) {
   const looksLikeHtml = /<\/?[a-z][\s\S]*>/i.test(content);
   if (looksLikeHtml) return content;
   return content
-    .split(/
-{2,}/)
-    .map(block => `<p>${escapeHtml(block).replace(/
-/g, "<br>")}</p>`)
+    .split(/\n{2,}/)
+    .map(block => `<p>${escapeHtml(block).replace(/\n/g, "<br>")}</p>`)
     .join("");
 }
 
