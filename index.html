@@ -867,6 +867,70 @@
 [data-theme="dark"] .card-promo-badge, [data-theme="dark"] .floating-tabs { background: rgba(31,26,41,.92); }
 [data-theme="dark"] .note-row input:focus, [data-theme="dark"] .form-group input:focus, [data-theme="dark"] .form-group textarea:focus { background:#2b2339; color:var(--text); }
 [data-theme="dark"] .script-editor-rich { background:#1c1824; color:var(--text); }
+/* ===== Layout 3 columnas ===== */
+.script-workspace { grid-template-columns: 310px minmax(0, 1fr) 340px; }
+.notepad-panel { max-height: calc(100vh - 100px); overflow-y: auto; }
+.tools-panel { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 16px; box-shadow: var(--shadow-md); position: sticky; top: 80px; min-width: 0; max-height: calc(100vh - 100px); overflow-y: auto; }
+@media (max-width: 1280px) { .script-workspace { grid-template-columns: 300px minmax(0, 1fr); } .tools-panel { grid-column: 1 / -1; position: static; max-height: none; } }
+@media (max-width: 920px) { .script-workspace { grid-template-columns: 1fr; } .notepad-panel { position: static; max-height: none; } }
+
+/* ===== Checklist ===== */
+.ck-wrap { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+.ck-top { display: flex; justify-content: space-between; align-items: center; font-size: .92rem; margin-bottom: 6px; }
+.ck-total { font-weight: 800; color: var(--accent-dark); }
+.ck-bar { height: 8px; background: var(--bg-soft); border-radius: 99px; overflow: hidden; margin-bottom: 10px; border: 1px solid var(--border); }
+.ck-bar-fill { height: 100%; background: linear-gradient(90deg, #7c3aed, #10b981); transition: width .25s; }
+.ck-phase { margin-bottom: 8px; }
+.ck-phase-head { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--panel-warm); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-weight: 800; font-size: .74rem; letter-spacing: .02em; color: var(--text); cursor: pointer; text-align: left; }
+.ck-phase.complete .ck-phase-head { background: var(--green-bg); color: var(--green); border-color: var(--green); }
+.ck-count { white-space: nowrap; font-size: .74rem; }
+.ck-list { display: flex; flex-direction: column; gap: 10px; padding: 10px 4px 6px; }
+.ck-item { display: flex; gap: 9px; align-items: flex-start; background: var(--panel); border: 2px solid var(--text); border-radius: 12px; padding: 8px 9px; box-shadow: 3px 3px 0 var(--c); cursor: pointer; user-select: none; }
+.ck-item:active { transform: translate(1px, 1px); }
+.ck-num { flex: 0 0 28px; height: 28px; border-radius: 8px; background: var(--c); color: #1f1b24; font-weight: 900; font-size: .85rem; display: flex; align-items: center; justify-content: center; border: 2px solid var(--text); }
+.ck-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.ck-title { font-weight: 800; font-size: .8rem; line-height: 1.2; }
+.ck-ej { font-size: .72rem; color: var(--text-soft); line-height: 1.25; }
+.ck-item.done { background: var(--green-bg); }
+.ck-item.done .ck-title { text-decoration: line-through; opacity: .7; }
+.ck-item.done .ck-num { background: var(--green); color: #fff; }
+.ck-info { border: none; background: transparent; cursor: pointer; font-size: .9rem; padding: 0 2px; }
+.ck-reset { width: 100%; justify-content: center; margin-top: 6px; font-size: .76rem; }
+
+/* ===== Manual del vendedor ===== */
+.manual-wrap { max-width: 1100px; margin: 0 auto; }
+.manual-wrap h2 { font-size: 1.3rem; font-weight: 900; margin-bottom: 10px; }
+.mp-list { display: flex; flex-direction: column; gap: 18px; margin-top: 16px; }
+.mp-card { background: var(--panel); border: 2px solid var(--text); border-radius: 16px; padding: 14px 16px; box-shadow: 5px 5px 0 var(--c, #d8b4fe); }
+.mp-card.flash { outline: 3px solid var(--accent); }
+.mp-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.mp-head h3 { font-size: 1.05rem; font-weight: 900; }
+.mp-num { flex: 0 0 34px; height: 34px; border-radius: 10px; background: var(--c, #d8b4fe); color: #1f1b24; font-weight: 900; display: flex; align-items: center; justify-content: center; border: 2px solid var(--text); }
+.mp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.mp-box { background: var(--panel-warm); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.mp-box b { display: block; font-size: .7rem; letter-spacing: .05em; color: var(--muted); margin-bottom: 4px; }
+.mp-box p { font-size: .9rem; line-height: 1.5; }
+.mp-box.good { border-color: var(--green); } .mp-box.good b { color: var(--green); }
+.mp-box.bad { border-color: var(--danger); } .mp-box.bad b { color: var(--danger); }
+.mp-crit { margin-top: 10px; background: var(--gold-bg); color: var(--text); border: 1px solid var(--gold); border-radius: 10px; padding: 8px 12px; font-weight: 700; font-size: .85rem; }
+@media (max-width: 700px) { .mp-grid { grid-template-columns: 1fr; } }
+
+/* ===== Calculadora ===== */
+.calc-row { margin-bottom: 10px; }
+.calc-row label { display: block; font-size: .76rem; font-weight: 800; color: var(--text-soft); margin-bottom: 4px; }
+.calc-inline { display: flex; gap: 6px; margin-bottom: 6px; }
+.calc-inline input, .calc-inline select { flex: 1; min-width: 0; background: var(--panel-warm); border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; color: var(--text); font-size: .9rem; outline: none; }
+.calc-inline input:focus, .calc-inline select:focus { border-color: var(--border-purple); }
+.calc-hint { color: var(--muted); font-size: .82rem; text-align: center; padding: 14px 6px; }
+.calc-conv { background: var(--panel-warm); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: .82rem; line-height: 1.6; margin-bottom: 10px; }
+.calc-result { border-radius: 14px; padding: 12px; color: #fff; text-align: center; margin-bottom: 4px; background: var(--cc); }
+.calc-bmi { font-size: 2rem; font-weight: 900; line-height: 1; }
+.calc-cat { font-weight: 800; margin-top: 4px; }
+.calc-sub { font-size: .75rem; opacity: .95; margin-top: 2px; }
+.bmi-scale { position: relative; height: 10px; border-radius: 99px; margin: 14px 0 10px; background: linear-gradient(90deg, #3b82f6 0 11.7%, #10b981 11.7% 33.3%, #f59e0b 33.3% 50%, #ea580c 50% 66.7%, #dc2626 66.7% 83.3%, #991b1b 83.3% 100%); }
+.bmi-mark { position: absolute; top: -4px; width: 4px; height: 18px; background: var(--text); border-radius: 2px; transform: translateX(-2px); }
+.calc-note { font-size: .8rem; color: var(--text-soft); line-height: 1.5; margin-bottom: 6px; }
+.calc-warn { background: var(--gold-bg); border: 1px solid var(--gold); color: var(--text); border-radius: 10px; padding: 8px 10px; font-size: .8rem; margin-bottom: 8px; }
 </style>
 </head>
 <body>
@@ -932,6 +996,7 @@
       <button class="tab-pill active" id="tabProducto" onclick="switchDetailTab('producto')">📦 Producto</button>
       <button class="tab-pill randy" id="tabRandy" onclick="switchDetailTab('randy')">🎙️ Guion Randy</button>
       <button class="tab-pill daniela" id="tabDaniela" onclick="switchDetailTab('daniela')">🎙️ Guion Daniela</button>
+      <button class="tab-pill" id="tabManual" onclick="switchDetailTab('manual')">📘 Manual del vendedor</button>
     </div>
 
     <div style="width: 110px;"></div>
@@ -1035,6 +1100,8 @@ function sessionExpired() {
 function expireSession() {
   localStorage.removeItem(LOCAL_NOTES_KEY);
   localStorage.removeItem(LOGIN_TS_KEY);
+  localStorage.removeItem("rd_checklist_v1");
+  localStorage.removeItem("rd_calc_v1");
   if (firebaseReady) firebase.auth().signOut();
   showToast("Sesión vencida (2 días). Inicia sesión de nuevo.");
 }
@@ -1132,7 +1199,9 @@ function startDataSync() {
     PRODUCTS = Object.values(val).filter(p => p && p.item != null).sort((a, b) => a.item - b.item);
     try { localStorage.setItem(LOCAL_PRODUCTS_KEY, JSON.stringify(PRODUCTS)); } catch (e) {}
     // No interrumpir a quien está editando un formulario o un guion
-    if (selectedItemId === null || !(isEditMode || isEditingScript)) refreshCurrentView();
+    const ae = document.activeElement;
+    const typing = !!ae && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA" || ae.tagName === "SELECT" || ae.isContentEditable);
+    if (selectedItemId === null || !(isEditMode || isEditingScript || typing)) refreshCurrentView();
   }, () => {
     if (!currentUser) return;
     dot.classList.add("offline");
@@ -1365,6 +1434,7 @@ function updateTabButtons() {
   document.getElementById("tabProducto").classList.toggle("active", activeTab === "producto");
   document.getElementById("tabRandy").classList.toggle("active", activeTab === "randy");
   document.getElementById("tabDaniela").classList.toggle("active", activeTab === "daniela");
+  document.getElementById("tabManual").classList.toggle("active", activeTab === "manual");
 }
 
 function toggleEditMode() {
@@ -1489,9 +1559,12 @@ function renderDetail() {
     } else {
       container.innerHTML = renderProductReadView(prod);
     }
+  } else if (activeTab === "manual") {
+    container.innerHTML = renderManualView();
   } else {
     container.innerHTML = renderScriptAndNotepadView(prod, activeTab);
     loadNotepadData();
+    calcLoad();
   }
 }
 
@@ -1682,43 +1755,25 @@ function renderScriptAndNotepadView(prod, who) {
 
         <div class="note-grid">
           <div class="note-row">
-            <label>✔ Código postal:</label>
-            <input type="text" id="note_cp" placeholder="Ej. 33101" oninput="saveNotepadData()">
-          </div>
-          <div class="note-row">
             <label>✔ Nombre completo:</label>
             <input type="text" id="note_nombre" placeholder="Nombre y apellido" oninput="saveNotepadData()">
-          </div>
-          <div class="note-row">
-            <label>✔ Dirección:</label>
-            <input type="text" id="note_direccion" placeholder="Calle, número, apto..." oninput="saveNotepadData()">
-          </div>
-          <div class="note-row">
-            <label>✔ Ciudad:</label>
-            <input type="text" id="note_ciudad" placeholder="Ciudad / Estado" oninput="saveNotepadData()">
-          </div>
-          <div class="note-row">
-            <label>✔ Teléfono:</label>
-            <input type="text" id="note_telefono" placeholder="Número de contacto" oninput="saveNotepadData()">
           </div>
           <div class="note-row">
             <label>✔ Talla:</label>
             <input type="text" id="note_talla" placeholder="S, M, L, XL / N/A" oninput="saveNotepadData()">
           </div>
           <div class="note-row">
-            <label>Método de envío:</label>
-            <input type="text" id="note_envio" placeholder="Estándar / Express / Retiro" oninput="saveNotepadData()">
-          </div>
-          <div class="note-row">
-            <label>Día de retiro:</label>
-            <input type="text" id="note_retiro" placeholder="Ej. Lunes / Mañana / Fecha" oninput="saveNotepadData()">
+            <label>✔ Edad:</label>
+            <input type="text" inputmode="numeric" id="note_edad" placeholder="Ej. 45" oninput="saveNotepadData(); calcUpdate()">
           </div>
         </div>
 
         <div class="notepad-actions">
           <button class="btn btn-green" onclick="copyNotepadData()">📋 Copiar</button>
-          <button class="btn btn-danger" onclick="clearNotepadData()">🧹 Limpiar</button>
+          <button class="btn btn-danger" onclick="clearNotepadData()" title="Borra datos, calculadora y checklist para el siguiente cliente">🧹 Limpiar</button>
         </div>
+
+        <div class='ck-wrap' id='checklistBox'>${renderChecklist()}</div>
       </div>
 
       <!-- DERECHA (ANCHO): GUION CON EDITOR ENRIQUECIDO -->
@@ -1787,6 +1842,34 @@ function renderScriptAndNotepadView(prod, who) {
           : `<div class="script-display">${scriptHtml}</div>`
         }
       </div>
+
+      <!-- DERECHA: PANEL DE HERRAMIENTAS (CALCULADORA) -->
+      <aside class='tools-panel'>
+        <div class='panel-header'>
+          <h3>🧮 Calculadora de peso</h3>
+        </div>
+        <div class='calc-row'>
+          <label>Peso del cliente</label>
+          <div class='calc-inline'>
+            <input type='number' id='calcPeso' inputmode='decimal' step='any' min='0' placeholder='Ej. 180' oninput='calcUpdate()'>
+            <select id='calcPesoUnit' onchange='calcUpdate()'><option value='lb'>libras</option><option value='kg'>kilos</option></select>
+          </div>
+        </div>
+        <div class='calc-row'>
+          <label>Altura del cliente</label>
+          <div class='calc-inline'>
+            <select id='calcAltUnit' onchange='calcModeChange()'><option value='ft'>pies y pulgadas</option><option value='cm'>centímetros</option></select>
+          </div>
+          <div class='calc-inline' id='calcFtBox'>
+            <input type='number' id='calcFt' inputmode='decimal' step='any' min='0' placeholder='pies' oninput='calcUpdate()'>
+            <input type='number' id='calcIn' inputmode='decimal' step='any' min='0' placeholder='pulgadas' oninput='calcUpdate()'>
+          </div>
+          <div class='calc-inline' id='calcCmBox' style='display:none'>
+            <input type='number' id='calcCm' inputmode='decimal' step='any' min='0' placeholder='cm' oninput='calcUpdate()'>
+          </div>
+        </div>
+        <div id='calcResult'></div>
+      </aside>
     </div>
   `;
 }
@@ -1879,14 +1962,9 @@ function saveScript(scriptKey) {
 // ============================================================================
 function getNotepadFields() {
   return {
-    cp: document.getElementById("note_cp")?.value || "",
     nombre: document.getElementById("note_nombre")?.value || "",
-    direccion: document.getElementById("note_direccion")?.value || "",
-    ciudad: document.getElementById("note_ciudad")?.value || "",
-    telefono: document.getElementById("note_telefono")?.value || "",
     talla: document.getElementById("note_talla")?.value || "",
-    envio: document.getElementById("note_envio")?.value || "",
-    retiro: document.getElementById("note_retiro")?.value || ""
+    edad: document.getElementById("note_edad")?.value || ""
   };
 }
 
@@ -1899,14 +1977,9 @@ function loadNotepadData() {
     const raw = localStorage.getItem(LOCAL_NOTES_KEY);
     if (!raw) return;
     const d = JSON.parse(raw);
-    if (document.getElementById("note_cp")) document.getElementById("note_cp").value = d.cp || "";
     if (document.getElementById("note_nombre")) document.getElementById("note_nombre").value = d.nombre || "";
-    if (document.getElementById("note_direccion")) document.getElementById("note_direccion").value = d.direccion || "";
-    if (document.getElementById("note_ciudad")) document.getElementById("note_ciudad").value = d.ciudad || "";
-    if (document.getElementById("note_telefono")) document.getElementById("note_telefono").value = d.telefono || "";
     if (document.getElementById("note_talla")) document.getElementById("note_talla").value = d.talla || "";
-    if (document.getElementById("note_envio")) document.getElementById("note_envio").value = d.envio || "";
-    if (document.getElementById("note_retiro")) document.getElementById("note_retiro").value = d.retiro || "";
+    if (document.getElementById("note_edad")) document.getElementById("note_edad").value = d.edad || "";
   } catch (e) {}
 }
 
@@ -1915,14 +1988,9 @@ function copyNotepadData() {
   const prod = PRODUCTS.find(p => p.item === selectedItemId);
   const text = [
     prod ? `Producto: ${prod.nombre}` : "",
-    `✔ Código postal: ${d.cp}`,
     `✔ Nombre completo: ${d.nombre}`,
-    `✔ Dirección: ${d.direccion}`,
-    `✔ Ciudad: ${d.ciudad}`,
-    `✔ Teléfono: ${d.telefono}`,
     `✔ Talla: ${d.talla}`,
-    `Método de envío: ${d.envio}`,
-    `Día de retiro: ${d.retiro}`
+    `✔ Edad: ${d.edad}`
   ].filter(Boolean).join("\n");
 
   navigator.clipboard.writeText(text).then(() => {
@@ -1932,9 +2000,10 @@ function copyNotepadData() {
 
 function clearNotepadData() {
   localStorage.removeItem(LOCAL_NOTES_KEY);
-  ["note_cp","note_nombre","note_direccion","note_ciudad","note_telefono","note_talla","note_envio","note_retiro"]
+  ["note_nombre","note_talla","note_edad"]
     .forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
-  showToast("Block de notas limpiado");
+  clearCallTools();
+  showToast("Datos de la llamada limpiados");
 }
 
 // ============================================================================
@@ -1957,6 +2026,421 @@ function escapeHtml(str) {
 
 function escapeAttr(str) {
   return escapeHtml(str).replace(/'/g, "&#39;");
+}
+
+// ============================================================================
+// 10. MANUAL DEL VENDEDOR · CHECKLIST DE LLAMADA · CALCULADORA DE PESO
+// ============================================================================
+const CHECKLIST_KEY = 'rd_checklist_v1';
+const CALC_KEY = 'rd_calc_v1';
+const CARD_COLORS = ['#f0a6d4', '#fbbf24', '#d8b4fe', '#6ee7c8', '#a5b4fc', '#fde68a', '#22a6c4'];
+const FASES = [
+  { id: 1, nombre: 'Romper el hielo' },
+  { id: 2, nombre: 'Calificar' },
+  { id: 3, nombre: 'Presentar' },
+  { id: 4, nombre: 'Cerrar' }
+];
+const byId = (id) => document.getElementById(id);
+
+const MANUAL = [
+  { n: 1, f: 1, t: 'Asume el momento', ej: '“¡Excelente tarde para ti!”',
+    medimos: 'Que saludes con iniciativa, sin pedir permiso. El cliente debe sentir que tú lideras la llamada.',
+    hacer: 'Saluda con energía, asume el contacto, no pidas permiso para hablar.',
+    bien: '“¡Excelente tarde para ti!”',
+    invalida: 'Preguntar “¿le interrumpo?”, “¿tiene un momentito?”, sonar dudando.' },
+  { n: 2, f: 1, t: 'Te presentas', ej: '“Mi nombre es ____, soy especialista en ____.”',
+    medimos: 'Que digas tu nombre y tu rol funcional, no solo el nombre.',
+    hacer: 'Nombre + cargo que te da autoridad para hablar de lo que vas a hablar.',
+    bien: '“Mi nombre es Andrés, soy uno de los especialistas en control de peso y bienestar.”',
+    invalida: 'Decir solo el nombre, o decir “te llamo de la empresa X” sin rol.' },
+  { n: 3, f: 1, t: 'Mencionas campaña/producto', ej: '“Te llamo desde BNT Products por ____.”',
+    medimos: 'Que el cliente sepa por qué le llamas antes de que tú empieces a preguntar.',
+    hacer: 'Nombra la empresa y el producto/campaña con claridad.',
+    bien: '“Te llamo desde BNT Products por el maravilloso Zero Diet.”',
+    invalida: 'Mantener al cliente adivinando, o nombrar el producto a medias.' },
+  { n: 4, f: 1, t: 'Frase de impacto emocional', ej: '“Hoy puedes dar el primer paso para verte como tú quieres.”',
+    medimos: 'Que abras una emoción antes de preguntar. No es relleno: es el gancho que hace que el cliente quiera contarte.',
+    hacer: 'Afirma un derecho, un beneficio o una posibilidad que conecte con el producto.',
+    bien: '“Es un gusto iniciar este proceso contigo hoy”, “Hoy puedes dar el primer paso para verte como tú quieres.”',
+    invalida: 'Saltar directo a la pregunta sin afirmación previa.' },
+  { n: 5, f: 1, t: 'Pregunta objetivo', ej: '“¿Qué te gustaría lograr con ____?”',
+    medimos: 'Que descubras qué quiere lograr el cliente. Esta pregunta es el disparador de toda la Calificación que viene después.',
+    hacer: 'Una pregunta abierta sobre la meta del cliente con ese producto.',
+    bien: '“¿Qué te gustaría lograr con Zero Diet?”, “¿Qué resultado estás buscando con Mislimbra?”',
+    invalida: 'Preguntas cerradas de sí/no, o saltar a hablar del producto sin preguntar la meta.' },
+  { n: 6, f: 1, t: 'Notificas grabación (beneficio + política)', ej: '“Para garantizarte un mejor servicio, esta llamada será grabada.”',
+    medimos: 'Que avises que la llamada es grabada, y que lo hagas en el orden correcto: primero el beneficio, después la política. Es obligación legal (FTC/FCC) y nos protege a ti y a la empresa.',
+    hacer: '“Para [beneficio], esta llamada será grabada.”',
+    bien: '“Para garantizarte un mejor servicio, esta llamada será grabada.”',
+    invalida: '“La llamada será grabada por motivos de calidad” (política sin beneficio), o no avisar.' },
+  { n: 7, f: 2, t: 'B1 — Necesidad funcional + línea de tiempo (pasado)', ej: '“¿Hace cuánto presentas este problema?”',
+    medimos: 'Que hagas al cliente recorrer su historia con el problema: cuándo empezó, cómo evolucionó, qué intentó antes.',
+    hacer: 'Preguntas abiertas hacia atrás, con re-preguntas. El cliente debe hablar más que tú.',
+    bien: '“¿Hace cuánto presentas este problema?”, “¿Cómo lo empezaste a notar?”, “¿Qué intentaste antes de hoy?”',
+    invalida: 'Preguntas de sí/no, saltarte el pasado y meterte directo al presente, hablar más que el cliente.' },
+  { n: 8, f: 2, t: 'B2 — Necesidad / dolor emocional (presente)', ej: '“¿Cómo ha afectado tu confianza lo que me cuentas?”',
+    medimos: 'Que abras cómo vive el cliente el problema hoy: autoestima, rutina, entorno, frustración. No basta con el síntoma físico.',
+    hacer: 'Preguntas emocionales abiertas, conectadas a lo que te contó en B1. Profundiza, no cambies de tema.',
+    bien: '“¿Cómo ha afectado tu seguridad o confianza esto que me cuentas?”, “¿Has dejado de hacer algo por esto?”, “¿Cómo te sientes contigo misma cuando lo notas?”',
+    invalida: 'No abrir lo emocional, conformarte con “sí, me afecta” sin profundizar, o saltar a la presentación apenas el cliente suelta una frase emocional.',
+    critico: 'B2 es FILTRO. Si no haces B2, Calificar = FALLA. Aunque cierres la venta, la llamada queda marcada como estructuralmente perdida.' },
+  { n: 9, f: 2, t: 'B3 — Visualización del cambio (futuro)', ej: '“¿Cómo te gustaría sentirte en 2 o 3 meses?” (sin nombrar el producto)',
+    medimos: 'Que el cliente proyecte verbalmente cómo se imagina cuando el problema esté resuelto. Esto crea expectativa y compromiso emocional.',
+    hacer: 'Preguntas abiertas hacia adelante, sin mencionar el producto todavía y sin contestar tú la visualización.',
+    bien: '“¿Cómo te gustaría sentirte en 2 o 3 meses?”, “¿Qué sería lo primero que notarías al verte mejor?”, “¿Quién sería el primero en ver ese cambio?”',
+    invalida: '(1) Nombrar el producto durante la visualización (“¿cómo te verías con Mislimbra?”); (2) contestar tú por el cliente (“seguro vas a sentirte hermosa, ¿verdad?”). Ambos te bajan B3 a FALLA sin importar lo demás.',
+    critico: 'B3 tiene DOS reglas de falla automática: mencionar el producto, o responder por el cliente.' },
+  { n: 10, f: 2, t: 'Escucha activa', ej: 'Parafrasea lo que dijo, con sus palabras.',
+    medimos: 'Que no interrumpas y que devuelvas lo que el cliente te dijo, con sus palabras.',
+    hacer: 'Parafrasea, valida, no pises la frase del cliente.',
+    bien: '“O sea que desde que tuviste a tu bebé sientes que tu silueta cambió y eso te quitó seguridad…”',
+    invalida: 'Interrumpir, hablar por encima, o seguir tu guion ignorando lo que el cliente acaba de contarte.' },
+  { n: 11, f: 2, t: 'Criterio económico conversado', ej: '“¿Has probado otras cosas antes?” (sin hablar de pago)',
+    medimos: 'Que sondees el criterio de gasto del cliente sin mencionar el método de pago todavía.',
+    hacer: 'Preguntas indirectas sobre cómo ha gastado antes en este tipo de soluciones.',
+    bien: '“¿Has probado otras cosas antes?”, “¿Sentiste que ese gasto te ayudó realmente?”',
+    invalida: 'Preguntar directo cuánto puede pagar, o meter “Visa o Mastercard” en esta fase. El medio de pago va en el cierre.' },
+  { n: 12, f: 2, t: 'Validas tomador de decisión / entorno', ej: '“¿Te apoya tu familia con esto?”',
+    medimos: 'Que detectes si el cliente decide solo o necesita consultar, y si tiene apoyo o resistencia en casa.',
+    hacer: 'Preguntas suaves sobre el entorno.',
+    bien: '“¿Te apoya tu familia con esto?”, “¿En tu trabajo notas que te incomoda?”',
+    invalida: 'Llegar al cierre y descubrir ahí que “tiene que hablar con el esposo”. Eso lo debiste saber en Calificar.' },
+  { n: 13, f: 3, t: '¿Qué es?', ej: 'Definición corta y clara del producto.',
+    medimos: 'Que el cliente entienda con claridad qué es el producto.',
+    hacer: 'Una definición corta y clara.',
+    bien: '“Zero Diet es un dispositivo médico de uso en casa…”',
+    invalida: 'Términos técnicos sin traducir, o asumir que el cliente ya sabe qué es.' },
+  { n: 14, f: 3, t: '¿Para qué sirve?', ej: 'Función ligada a la meta que dijo el cliente.',
+    medimos: 'La función principal, conectada al objetivo que el cliente declaró.',
+    hacer: 'Vincula la función a lo que él te dijo que quiere lograr.',
+    bien: '“Sirve para lo que tú me dijiste: ayudarte a moldear esa zona que te incomoda.”',
+    invalida: 'Funciones genéricas sin gancho a la calificación.' },
+  { n: 15, f: 3, t: '¿Cómo funciona?', ej: 'Mecanismo en 2-3 frases simples.',
+    medimos: 'Que expliques el mecanismo de manera simple y creíble.',
+    hacer: 'Un mecanismo en 2-3 frases, comprensible.',
+    bien: '“Trabaja por ondas que estimulan la zona mientras tú haces tu rutina normal.”',
+    invalida: 'O muy vago (“hace magia”) o muy técnico (jerga que el cliente no entiende).' },
+  { n: 16, f: 3, t: 'Promesa de impacto', ej: 'Resultados realistas, sin milagros.',
+    medimos: 'Que comuniques el resultado esperado con lenguaje comercial responsable.',
+    hacer: 'Habla de resultados realistas y respaldados, no de milagros.',
+    bien: '“En las primeras semanas vas a notar la diferencia, y el respaldo de la compañía está detrás de eso.”',
+    invalida: 'Prometer cifras imposibles, garantías médicas, o no decir nada del impacto.' },
+  { n: 17, f: 3, t: 'Argumento emocional', ej: 'Retoma la emoción que el cliente te contó.',
+    medimos: 'Que conectes el producto con el hilo emocional que abriste en B2. Aquí es donde se ve si calificaste o no.',
+    hacer: 'Retoma la emoción que el cliente te contó y muestra el producto como salida.',
+    bien: '“Tú me decías que ya no te reconocías cuando te ves al espejo. Esto es exactamente lo que te devuelve esa imagen.”',
+    invalida: 'Presentar el producto en frío, sin retomar nada de lo que el cliente te dijo en Calificar.' },
+  { n: 18, f: 3, t: 'Validación social', ej: 'Testimonios, respaldo o casos de otras clientas.',
+    medimos: 'Que apoyes el producto con experiencia de otros (testimonio, autoridad, casos).',
+    hacer: 'Menciona resultados de otras clientas, respaldo médico o recorrido del producto.',
+    bien: '“Tenemos clientas que llevan meses con esto y nos cuentan que volvieron a usar ropa que tenían guardada.”',
+    invalida: 'Vender solo desde tu opinión, sin respaldo externo.' },
+  { n: 19, f: 4, t: 'Transición a la oferta', ej: '“Hoy te presento dos excelentes especiales.”',
+    medimos: 'Que pases de Presentación a Oferta sin cortar el ritmo emocional.',
+    hacer: 'Una frase puente que conecte lo presentado con lo que vas a ofrecer.',
+    bien: '“Antes de avanzar, como especialista mi objetivo es asegurarme de que alcances tus metas. Hoy te presento dos excelentes especiales.”',
+    invalida: 'Cortar en seco, o saltar a “el precio es…” sin transición.' },
+  { n: 20, f: 4, t: 'Recuento de la oferta', ej: 'Cantidades, duración y precio, bien claros.',
+    medimos: 'Que el cliente entienda con claridad qué le estás ofreciendo: cantidades, duración, precio, beneficios.',
+    hacer: 'Presenta los especiales, recapitula los puntos clave, asegúrate de que quedó claro.',
+    bien: '“El primer especial es un mes por $199. El segundo, los tres meses completos por $249.”',
+    invalida: 'Dar el precio sin recuento, o un recuento confuso que no permite decidir.' },
+  { n: 21, f: 4, t: 'Manejo de objeción (Tabla G1)', ej: 'Sensibilizar → propuesta → pregunta de cierre.',
+    medimos: 'Cada objeción que aparezca se evalúa por separado. Por cada una exigimos 3 acciones mínimas: (1) sensibilizar, (2) propuesta concreta, (3) pregunta de cierre o gancho. Si te falta una, la objeción cuenta como mal gestionada.',
+    hacer: 'Escucha, valida, aísla (“¿aparte de eso hay algo más que te detenga?”), reencuadra, re-cierra.',
+    bien: 'Cliente: “está caro” → “Te entiendo, por eso hoy lo tienes en $199 y no en $289. Si el precio no fuera el tema, ¿esto es algo que sí quieres lograr? Son menos de $7 al día. ¿La tarjeta que tienes a mano es Visa o Mastercard?”',
+    invalida: 'Colgar sin haber pedido el pago al menos una vez, ofrecer “pensarlo”, o aceptar el primer “no” como definitivo. Un “no” casi nunca es definitivo: es una duda disfrazada.' },
+  { n: 22, f: 4, t: 'Pregunta de cierre directa', ej: '“¿Cuál prefieres, empezar con un mes o el proceso completo?”',
+    medimos: 'Que pidas la decisión con una pregunta clara, no con una sugerencia.',
+    hacer: 'Pregunta orientada al “sí” y a tomar datos.',
+    bien: '“¿Cuál prefieres, empezar con un mes o asegurar tu proceso completo?”, “¿La dejamos lista hoy?”',
+    invalida: '“¿Le interesaría?”, “¿Lo piensa?”, o esperar que el cliente cierre solo.' },
+  { n: 23, f: 4, t: 'Toma de datos escalonada', ej: 'Nombre → dirección → pago.',
+    medimos: 'Que subas el compromiso por pasos: nombre → dirección → pago. Nunca al revés.',
+    hacer: 'Primero compromiso bajo (nombre y apellido), luego medio (dirección de envío), luego alto (pago).',
+    bien: '“Vamos a tomar tus datos, primero tu nombre completo…” antes de pedir tarjeta.',
+    invalida: 'Pedir el número de tarjeta antes que el nombre, o atropellar la toma de datos.' },
+  { n: 24, f: 4, t: 'Escalonamiento del método de pago', ej: 'Tarjeta → Zelle → Money Order.',
+    medimos: 'Que respetes la escalera oficial: Tarjeta (crédito o débito) → Zelle → Money Order. En ese orden, sin saltarte escalones.',
+    hacer: 'Primero Tarjeta. Si rechaza o no tiene viable, luego Zelle. Si tampoco, entonces Money Order. Si el cliente declara espontáneamente “yo pago con Money Order” o “no tengo tarjeta ni Zelle”, es manifiesto real y puedes ir directo a MO. Una pregunta del cliente (“¿se puede pagar al llegar?”) NO es manifiesto. Vende cada método como beneficio, no lo menciones plano.',
+    bien: 'Cliente: “no tengo dinero ahora” → “No necesitas pagar todo con tarjeta hoy. ¿Tienes débito o prepagada a la mano? ¿Zelle?” y solo si agotas → Money Order.',
+    invalida: 'Saltar a Money Order antes de agotar tarjeta y Zelle, ofrecer MO como atajo, o usar la frase “no te preocupes, te lo mando y lo pagas después” sin haber agotado lo demás.' },
+  { n: 25, f: 4, t: 'Validación logística / envío', ej: 'USPS como protección del pago y del paquete.',
+    medimos: 'Que cierres logística según política: COD/Money Order → USPS es Opción 1, con recogida y pago del MO en la oficina postal. UPS a la puerta es la excepción, solo cuando USPS no es viable.',
+    hacer: 'Vende USPS como protección al cliente y a su pago.',
+    bien: '“Tu orden va por USPS, la forma más segura para tu pago y tu paquete: queda registrado, llega rápido y tienes respaldo. Tú lo recoges en tu oficina con tu ID y nadie más puede retirarlo.”',
+    invalida: 'Ofrecer COD por UPS a la puerta como primera opción sin justificación.' },
+  { n: 26, f: 4, t: 'Confirmación de compromiso', ej: '“¿Quedamos así?” tras confirmar entrega y pago.',
+    medimos: 'Que el cliente confirme verbalmente que recibe y paga. No basta con que diga “ok”.',
+    hacer: 'Confirma datos y voluntad de pagar al recibir, con una pregunta directa.',
+    bien: '“Confirmamos: te llega entre 3 y 5 días por USPS, lo recoges con tu ID y pagas tu Money Order ahí mismo. ¿Quedamos así?”',
+    invalida: 'Terminar la llamada sin haber escuchado al cliente confirmar el compromiso de pagar y recibir.' }
+];
+
+const HILO = {
+  t: 'El hilo emocional (transversal)',
+  p: [
+    'No es un punto suelto: atraviesa toda tu llamada. Detectas una emoción real en Calificar (B2), la profundizas ahí mismo, la conectas al producto en Presentar (punto 17), y la usas para cerrar (punto 22). Si la emoción que abriste no aparece en al menos 3 de las 4 fases, te baja el nivel de toda la llamada.',
+    'Un solo hilo bien trabajado vale más que cinco emociones tocadas y abandonadas. Frustración, miedo, resignación: ninguna emoción “incómoda” se penaliza — lo que se penaliza es no hacer nada con ella.'
+  ]
+};
+
+let openPhase = 1;
+let manualPhase = 1;
+
+function cardColor(m) {
+  const idx = MANUAL.filter(x => x.f === m.f && x.n <= m.n).length - 1;
+  return CARD_COLORS[idx % CARD_COLORS.length];
+}
+
+// ---------- Checklist de la llamada ----------
+function getChecked() {
+  try {
+    const a = JSON.parse(localStorage.getItem(CHECKLIST_KEY) || '[]');
+    return Array.isArray(a) ? a : [];
+  } catch (e) { return []; }
+}
+
+function setChecked(a) {
+  try { localStorage.setItem(CHECKLIST_KEY, JSON.stringify(a)); } catch (e) {}
+}
+
+function checkItemHtml(m, isDone) {
+  return `<div class='ck-item ${isDone ? 'done' : ''}' style='--c:${cardColor(m)}' onclick='toggleCheck(${m.n})'>
+    <span class='ck-num'>${isDone ? '✓' : m.n}</span>
+    <span class='ck-body'><span class='ck-title'>${escapeHtml(m.t)}</span><span class='ck-ej'>👉 ${escapeHtml(m.ej)}</span></span>
+    <button type='button' class='ck-info' title='Ver en el manual' onclick='event.stopPropagation(); openManualPoint(${m.n})'>📘</button>
+  </div>`;
+}
+
+function renderChecklist() {
+  const done = new Set(getChecked());
+  const total = MANUAL.length;
+  const pct = Math.round(done.size / total * 100);
+  const phases = FASES.map(ph => {
+    const items = MANUAL.filter(m => m.f === ph.id);
+    const dn = items.filter(m => done.has(m.n)).length;
+    const open = openPhase === ph.id;
+    const complete = dn === items.length;
+    return `<div class='ck-phase ${complete ? 'complete' : ''}'>
+      <button type='button' class='ck-phase-head' onclick='togglePhase(${ph.id})'>
+        <span>FASE ${ph.id}: ${ph.nombre.toUpperCase()}</span>
+        <span class='ck-count'>${complete ? '✓ ' : ''}${dn}/${items.length} ${open ? '▾' : '▸'}</span>
+      </button>
+      ${open ? `<div class='ck-list'>${items.map(m => checkItemHtml(m, done.has(m.n))).join('')}</div>` : ''}
+    </div>`;
+  }).join('');
+  return `<div class='ck-top'><strong>✅ Checklist de la llamada</strong><span class='ck-total'>${done.size}/${total}</span></div>
+    <div class='ck-bar'><div class='ck-bar-fill' style='width:${pct}%'></div></div>
+    ${phases}
+    <button type='button' class='btn btn-ghost ck-reset' onclick='resetChecklist()'>↺ Reiniciar checklist</button>`;
+}
+
+function refreshChecklist() {
+  const el = byId('checklistBox');
+  if (el) el.innerHTML = renderChecklist();
+}
+
+function toggleCheck(n) {
+  const s = new Set(getChecked());
+  if (s.has(n)) s.delete(n); else s.add(n);
+  setChecked([...s]);
+  const m = MANUAL.find(x => x.n === n);
+  if (m && s.has(n) && openPhase === m.f && m.f < 4) {
+    const complete = MANUAL.filter(x => x.f === m.f).every(x => s.has(x.n));
+    if (complete) openPhase = m.f + 1; // al terminar una fase se abre la siguiente
+  }
+  refreshChecklist();
+}
+
+function togglePhase(id) {
+  openPhase = openPhase === id ? 0 : id;
+  refreshChecklist();
+}
+
+function resetChecklist() {
+  setChecked([]);
+  openPhase = 1;
+  refreshChecklist();
+  showToast('Checklist reiniciado');
+}
+
+// ---------- Manual del vendedor ----------
+function manualCardHtml(m) {
+  return `<div class='mp-card' id='mp${m.n}' style='--c:${cardColor(m)}'>
+    <div class='mp-head'><span class='mp-num'>${m.n}</span><h3>${escapeHtml(m.t)}</h3></div>
+    <div class='mp-grid'>
+      <div class='mp-box'><b>QUÉ MEDIMOS</b><p>${escapeHtml(m.medimos)}</p></div>
+      <div class='mp-box'><b>QUÉ DEBES HACER</b><p>${escapeHtml(m.hacer)}</p></div>
+      <div class='mp-box good'><b>● BIEN HECHO</b><p>${escapeHtml(m.bien)}</p></div>
+      <div class='mp-box bad'><b>✖ TE INVALIDA</b><p>${escapeHtml(m.invalida)}</p></div>
+    </div>
+    ${m.critico ? `<div class='mp-crit'>▲ CRÍTICO — ${escapeHtml(m.critico)}</div>` : ''}
+  </div>`;
+}
+
+function renderManualView() {
+  const pills = FASES.map(ph => `<button type='button' class='cat-pill ${manualPhase === ph.id ? 'active' : ''}' onclick='setManualPhase(${ph.id})'>Fase ${ph.id} · ${ph.nombre} (${MANUAL.filter(m => m.f === ph.id).length})</button>`).join('')
+    + `<button type='button' class='cat-pill ${manualPhase === 5 ? 'active' : ''}' onclick='setManualPhase(5)'>Hilo emocional</button>`;
+  let body;
+  if (manualPhase === 5) {
+    body = `<div class='mp-card'><div class='mp-head'><h3>${escapeHtml(HILO.t)}</h3></div>${HILO.p.map(t => `<div class='mp-box' style='margin-bottom:8px'><p>${escapeHtml(t)}</p></div>`).join('')}</div>`;
+  } else {
+    body = MANUAL.filter(m => m.f === manualPhase).map(manualCardHtml).join('');
+  }
+  return `<div class='manual-wrap'><h2>📘 Manual del Vendedor — Los 26 puntos</h2><div class='category-pills'>${pills}</div><div class='mp-list'>${body}</div></div>`;
+}
+
+function setManualPhase(f) {
+  manualPhase = f;
+  renderDetail();
+}
+
+function openManualPoint(n) {
+  const m = MANUAL.find(x => x.n === n);
+  if (!m) return;
+  manualPhase = m.f;
+  activeTab = 'manual';
+  isEditingScript = false;
+  updateTabButtons();
+  renderDetail();
+  setTimeout(() => {
+    const el = byId('mp' + n);
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.classList.add('flash');
+    setTimeout(() => el.classList.remove('flash'), 1600);
+  }, 60);
+}
+
+// ---------- Calculadora de peso (IMC) ----------
+const LB_PER_KG = 2.20462;
+
+function calcModeChange() {
+  const au = byId('calcAltUnit');
+  if (!au) return;
+  const ft = au.value === 'ft';
+  byId('calcFtBox').style.display = ft ? 'flex' : 'none';
+  byId('calcCmBox').style.display = ft ? 'none' : 'flex';
+  calcUpdate();
+}
+
+function calcSave() {
+  try {
+    localStorage.setItem(CALC_KEY, JSON.stringify({
+      peso: byId('calcPeso').value, pu: byId('calcPesoUnit').value, au: byId('calcAltUnit').value,
+      ft: byId('calcFt').value, inch: byId('calcIn').value, cm: byId('calcCm').value
+    }));
+  } catch (e) {}
+}
+
+function calcLoad() {
+  if (!byId('calcPeso')) return;
+  let d = {};
+  try { d = JSON.parse(localStorage.getItem(CALC_KEY) || '{}') || {}; } catch (e) {}
+  byId('calcPeso').value = d.peso || '';
+  byId('calcPesoUnit').value = d.pu || 'lb';
+  byId('calcAltUnit').value = d.au || 'ft';
+  byId('calcFt').value = d.ft || '';
+  byId('calcIn').value = d.inch || '';
+  byId('calcCm').value = d.cm || '';
+  calcModeChange();
+}
+
+function mToFtIn(m) {
+  const total = m / 0.0254;
+  let ft = Math.floor(total / 12);
+  let inch = Math.round(total - ft * 12);
+  if (inch === 12) { ft += 1; inch = 0; }
+  return { ft, inch };
+}
+
+function bmiCategory(b) {
+  if (b < 18.5) return { label: 'Bajo peso', color: '#2563eb', msg: 'Está por debajo del rango normal para su estatura.' };
+  if (b < 25) return { label: 'Peso normal', color: '#047857', msg: 'Su peso es adecuado para su estatura.' };
+  if (b < 30) return { label: 'Sobrepeso', color: '#b45309', msg: 'Tiene peso por encima del rango normal para su estatura.' };
+  if (b < 35) return { label: 'Obesidad grado I', color: '#c2410c', msg: 'Tiene bastante peso por encima del rango normal.' };
+  if (b < 40) return { label: 'Obesidad grado II', color: '#b91c1c', msg: 'Tiene mucho peso por encima del rango normal.' };
+  return { label: 'Obesidad grado III', color: '#7f1d1d', msg: 'Tiene muchísimo peso por encima del rango normal.' };
+}
+
+function calcUpdate() {
+  const out = byId('calcResult');
+  if (!out || !byId('calcPeso')) return;
+  const pesoVal = parseFloat(byId('calcPeso').value);
+  const pesoUnit = byId('calcPesoUnit').value;
+  const altUnit = byId('calcAltUnit').value;
+  const ftv = parseFloat(byId('calcFt').value) || 0;
+  const inv = parseFloat(byId('calcIn').value) || 0;
+  const cmv = parseFloat(byId('calcCm').value) || 0;
+  calcSave();
+
+  const m = altUnit === 'ft' ? (ftv * 12 + inv) * 0.0254 : cmv / 100;
+  if (!(pesoVal > 0) || !(m > 0)) {
+    out.innerHTML = `<p class='calc-hint'>Escribe el peso y la altura del cliente para ver el resultado.</p>`;
+    return;
+  }
+  const kg = pesoUnit === 'lb' ? pesoVal / LB_PER_KG : pesoVal;
+  const lb = kg * LB_PER_KG;
+  if (m < 1 || m > 2.5 || kg < 20 || kg > 400) {
+    out.innerHTML = `<div class='calc-warn'>Revisa los datos: el peso o la altura están fuera de lo habitual.</div>`;
+    return;
+  }
+  const r0 = (x) => Math.round(x);
+  const r1 = (x) => Math.round(x * 10) / 10;
+  const bmi = kg / (m * m);
+  const cat = bmiCategory(bmi);
+  const minKg = 18.5 * m * m;
+  const maxKg = 24.9 * m * m;
+
+  const pesoTxt = pesoUnit === 'lb'
+    ? `${r1(pesoVal)} lb = <b>${r1(kg)} kg</b>`
+    : `${r1(pesoVal)} kg = <b>${r0(lb)} lb</b>`;
+  const fi = mToFtIn(m);
+  const altTxt = altUnit === 'ft'
+    ? `${ftv}′ ${inv}″ = <b>${m.toFixed(2)} m</b> (${r0(m * 100)} cm)`
+    : `${r0(cmv)} cm = <b>${m.toFixed(2)} m</b> = ${fi.ft}′ ${fi.inch}″`;
+
+  let gap;
+  if (bmi >= 25) {
+    const d = kg - maxKg;
+    gap = `Para llegar al rango normal: bajar aprox. <b>${r0(d * LB_PER_KG)} lb</b> (${r1(d)} kg).`;
+  } else if (bmi < 18.5) {
+    const d = minKg - kg;
+    gap = `Para llegar al rango normal: subir aprox. <b>${r0(d * LB_PER_KG)} lb</b> (${r1(d)} kg).`;
+  } else {
+    gap = 'Está dentro del rango normal para su estatura.';
+  }
+  const ageEl = byId('note_edad');
+  const age = ageEl ? parseInt(ageEl.value, 10) : NaN;
+  const warnAge = age > 0 && age < 18 ? `<div class='calc-warn'>Es menor de 18: el IMC de adultos no aplica igual.</div>` : '';
+  const pos = Math.max(0, Math.min(100, (bmi - 15) / 30 * 100));
+
+  out.innerHTML = `
+    <div class='calc-conv'>⚖️ ${pesoTxt}<br>📏 ${altTxt}</div>
+    <div class='calc-result' style='--cc:${cat.color}'>
+      <div class='calc-bmi'>${bmi.toFixed(1)}</div>
+      <div class='calc-cat'>${cat.label}</div>
+      <div class='calc-sub'>IMC (índice de masa corporal)</div>
+    </div>
+    <div class='bmi-scale'><div class='bmi-mark' style='left:${pos}%'></div></div>
+    <p class='calc-note'>${cat.msg}</p>
+    <p class='calc-note'><b>Rango normal</b> para su estatura: ${r0(minKg * LB_PER_KG)}–${r0(maxKg * LB_PER_KG)} lb (${r0(minKg)}–${r0(maxKg)} kg).</p>
+    <p class='calc-note'>${gap}</p>
+    ${warnAge}
+    <p class='calc-note' style='opacity:.75'>Referencia general (IMC de adultos, OMS). No es un diagnóstico.</p>`;
+}
+
+// Limpia checklist y calculadora (se llama desde el botón "Limpiar")
+function clearCallTools() {
+  try { localStorage.removeItem(CHECKLIST_KEY); } catch (e) {}
+  openPhase = 1;
+  ['calcPeso', 'calcFt', 'calcIn', 'calcCm'].forEach((id) => { const el = byId(id); if (el) el.value = ''; });
+  const pu = byId('calcPesoUnit'); if (pu) pu.value = 'lb';
+  const au = byId('calcAltUnit'); if (au) au.value = 'ft';
+  calcModeChange();
+  try { localStorage.removeItem(CALC_KEY); } catch (e) {}
+  refreshChecklist();
 }
 
 // Inicialización
