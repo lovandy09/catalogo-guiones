@@ -931,6 +931,44 @@
 .bmi-mark { position: absolute; top: -4px; width: 4px; height: 18px; background: var(--text); border-radius: 2px; transform: translateX(-2px); }
 .calc-note { font-size: .8rem; color: var(--text-soft); line-height: 1.5; margin-bottom: 6px; }
 .calc-warn { background: var(--gold-bg); border: 1px solid var(--gold); color: var(--text); border-radius: 10px; padding: 8px 10px; font-size: .8rem; margin-bottom: 8px; }
+.mp-box.medimos { background: #dbeafe; border: 2px solid #3b82f6; } .mp-box.medimos b { color: #1d4ed8; } .mp-box.medimos p { color: #0f172a; }
+.mp-box.hacer { background: #fce7f3; border: 2px solid #ec4899; } .mp-box.hacer b { color: #be185d; } .mp-box.hacer p { color: #1f2937; }
+[data-theme="dark"] .mp-box.medimos { background: #1e3a8a; border-color: #60a5fa; } [data-theme="dark"] .mp-box.medimos b { color: #bfdbfe; } [data-theme="dark"] .mp-box.medimos p { color: #eff6ff; }
+[data-theme="dark"] .mp-box.hacer { background: #831843; border-color: #f472b6; } [data-theme="dark"] .mp-box.hacer b { color: #fbcfe8; } [data-theme="dark"] .mp-box.hacer p { color: #fdf2f8; }
+.calc-wrap { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+.tools-panel .ck-wrap { margin-top: 0; padding-top: 0; border-top: 0; }
+/* Objeciones */
+.obj-wrap { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 18px; box-shadow: var(--shadow-md); }
+.obj-menu-title { font-size: .78rem; font-weight: 900; letter-spacing: .05em; color: var(--muted); margin: 4px 0 8px; text-transform: uppercase; }
+.obj-products, .obj-groups { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.obj-prod { border: 1px solid var(--border); background: var(--panel-warm); color: var(--text); border-radius: 999px; padding: 7px 14px; font-weight: 800; font-size: .82rem; cursor: pointer; }
+.obj-prod.active { background: #7c3aed; border-color: #7c3aed; color: #fff; }
+.obj-groups .obj-prod.active { background: #0f766e; border-color: #0f766e; }
+.obj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.obj-chip { text-align: left; border: 1px solid var(--border); border-left: 6px solid var(--c, #7c3aed); background: var(--panel-warm); color: var(--text); border-radius: 12px; padding: 12px 14px; font-weight: 800; font-size: .88rem; cursor: pointer; line-height: 1.3; }
+.obj-chip:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.obj-chip small { display: block; font-weight: 700; color: var(--muted); font-size: .68rem; margin-top: 3px; }
+.obj-overlay { position: fixed; inset: 0; background: rgba(15,23,42,.6); display: none; align-items: center; justify-content: center; z-index: 9000; padding: 16px; }
+.obj-overlay.open { display: flex; }
+.obj-card { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 18px; width: min(720px, 100%); max-height: 90vh; overflow-y: auto; padding: 18px; box-shadow: var(--shadow-md); }
+.obj-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+.obj-head h3 { font-size: 1.1rem; line-height: 1.3; }
+.obj-tag { display: inline-block; font-size: .68rem; font-weight: 900; letter-spacing: .05em; padding: 3px 9px; border-radius: 99px; background: #ede9fe; color: #5b21b6; margin-bottom: 6px; }
+.obj-step { border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; border: 2px solid; }
+.obj-step b { display: block; font-size: .7rem; letter-spacing: .05em; margin-bottom: 4px; }
+.obj-step p { font-size: .93rem; line-height: 1.55; color: #0f172a; white-space: pre-line; }
+.obj-step.s1 { background: #dbeafe; border-color: #3b82f6; } .obj-step.s1 b { color: #1d4ed8; }
+.obj-step.s2 { background: #fce7f3; border-color: #ec4899; } .obj-step.s2 b { color: #be185d; }
+.obj-step.s3 { background: #dcfce7; border-color: #22c55e; } .obj-step.s3 b { color: #15803d; }
+.obj-step.s4 { background: #fef3c7; border-color: #f59e0b; } .obj-step.s4 b { color: #b45309; }
+[data-theme="dark"] .obj-step p { color: #f8fafc; }
+[data-theme="dark"] .obj-step.s1 { background: #1e3a8a; border-color: #60a5fa; } [data-theme="dark"] .obj-step.s1 b { color: #bfdbfe; }
+[data-theme="dark"] .obj-step.s2 { background: #831843; border-color: #f472b6; } [data-theme="dark"] .obj-step.s2 b { color: #fbcfe8; }
+[data-theme="dark"] .obj-step.s3 { background: #14532d; border-color: #4ade80; } [data-theme="dark"] .obj-step.s3 b { color: #bbf7d0; }
+[data-theme="dark"] .obj-step.s4 { background: #78350f; border-color: #fbbf24; } [data-theme="dark"] .obj-step.s4 b { color: #fde68a; }
+[data-theme="dark"] .obj-tag { background: #4c1d95; color: #ede9fe; }
+.obj-tip { font-size: .82rem; color: var(--text-soft); background: var(--panel-warm); border: 1px dashed var(--border); border-radius: 10px; padding: 8px 10px; margin-bottom: 10px; line-height: 1.5; }
+.obj-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: space-between; }
 </style>
 </head>
 <body>
@@ -996,6 +1034,7 @@
       <button class="tab-pill active" id="tabProducto" onclick="switchDetailTab('producto')">📦 Producto</button>
       <button class="tab-pill randy" id="tabRandy" onclick="switchDetailTab('randy')">🎙️ Guion Randy</button>
       <button class="tab-pill daniela" id="tabDaniela" onclick="switchDetailTab('daniela')">🎙️ Guion Daniela</button>
+      <button class="tab-pill" id="tabObj" onclick="switchDetailTab('objeciones')">🛡️ Objeciones comunes</button>
       <button class="tab-pill" id="tabManual" onclick="switchDetailTab('manual')">📘 Manual del vendedor</button>
     </div>
 
@@ -1012,6 +1051,20 @@
       <button class="btn btn-ghost" onclick="closeHistory()">Cerrar</button>
     </div>
     <div id="historyList"></div>
+  </div>
+</div>
+
+<div class="obj-overlay" id="objModal" onclick="if(event.target===this)closeObjection()">
+  <div class="obj-card">
+    <div class="obj-head">
+      <div><span class="obj-tag" id="objTag"></span><h3 id="objTitle"></h3></div>
+      <button class="btn btn-ghost" onclick="closeObjection()">✖</button>
+    </div>
+    <div id="objBody"></div>
+    <div class="obj-actions">
+      <div style="display:flex;gap:8px;"><button class="btn btn-ghost" onclick="objStep(-1)">◀ Anterior</button><button class="btn btn-ghost" onclick="objStep(1)">Siguiente ▶</button></div>
+      <div style="display:flex;gap:8px;"><button class="btn btn-green" onclick="copyObjection()">📋 Copiar</button><button class="btn btn-ghost" onclick="closeObjection()">Cerrar</button></div>
+    </div>
   </div>
 </div>
 
@@ -1435,6 +1488,7 @@ function updateTabButtons() {
   document.getElementById("tabRandy").classList.toggle("active", activeTab === "randy");
   document.getElementById("tabDaniela").classList.toggle("active", activeTab === "daniela");
   document.getElementById("tabManual").classList.toggle("active", activeTab === "manual");
+  document.getElementById("tabObj").classList.toggle("active", activeTab === "objeciones");
 }
 
 function toggleEditMode() {
@@ -1559,6 +1613,8 @@ function renderDetail() {
     } else {
       container.innerHTML = renderProductReadView(prod);
     }
+  } else if (activeTab === "objeciones") {
+    container.innerHTML = renderObjecionesView(prod);
   } else if (activeTab === "manual") {
     container.innerHTML = renderManualView();
   } else {
@@ -1773,7 +1829,32 @@ function renderScriptAndNotepadView(prod, who) {
           <button class="btn btn-danger" onclick="clearNotepadData()" title="Borra datos, calculadora y checklist para el siguiente cliente">🧹 Limpiar</button>
         </div>
 
-        <div class='ck-wrap' id='checklistBox'>${renderChecklist()}</div>
+        <div class='calc-wrap'>
+          <div class='panel-header'>
+            <h3>🧮 Calculadora de peso</h3>
+          </div>
+          <div class='calc-row'>
+            <label>Peso del cliente</label>
+            <div class='calc-inline'>
+              <input type='number' id='calcPeso' inputmode='decimal' step='any' min='0' placeholder='Ej. 180' oninput='calcUpdate()'>
+              <select id='calcPesoUnit' onchange='calcUpdate()'><option value='lb'>libras</option><option value='kg'>kilos</option></select>
+            </div>
+          </div>
+          <div class='calc-row'>
+            <label>Altura del cliente</label>
+            <div class='calc-inline'>
+              <select id='calcAltUnit' onchange='calcModeChange()'><option value='ft'>pies y pulgadas</option><option value='cm'>centímetros</option></select>
+            </div>
+            <div class='calc-inline' id='calcFtBox'>
+              <input type='number' id='calcFt' inputmode='decimal' step='any' min='0' placeholder='pies' oninput='calcUpdate()'>
+              <input type='number' id='calcIn' inputmode='decimal' step='any' min='0' placeholder='pulgadas' oninput='calcUpdate()'>
+            </div>
+            <div class='calc-inline' id='calcCmBox' style='display:none'>
+              <input type='number' id='calcCm' inputmode='decimal' step='any' min='0' placeholder='cm' oninput='calcUpdate()'>
+            </div>
+          </div>
+          <div id='calcResult'></div>
+        </div>
       </div>
 
       <!-- DERECHA (ANCHO): GUION CON EDITOR ENRIQUECIDO -->
@@ -1791,7 +1872,7 @@ function renderScriptAndNotepadView(prod, who) {
 
         ${canDirectEdit
           ? `
-            <div class="rich-toolbar" onmousedown="event.preventDefault()">
+            <div class="rich-toolbar" onmousedown="if (!(event.target.closest && event.target.closest('select'))) event.preventDefault()">
               <div class="toolbar-group">
                 <select class="tb-select" title="Estilo de título o texto" onmousedown="saveEditorSelection()" onchange="applyHeading(this.value); this.value='';">
                   <option value="">Estilo / Título...</option>
@@ -1843,32 +1924,9 @@ function renderScriptAndNotepadView(prod, who) {
         }
       </div>
 
-      <!-- DERECHA: PANEL DE HERRAMIENTAS (CALCULADORA) -->
+      <!-- DERECHA: CHECKLIST DE LA LLAMADA -->
       <aside class='tools-panel'>
-        <div class='panel-header'>
-          <h3>🧮 Calculadora de peso</h3>
-        </div>
-        <div class='calc-row'>
-          <label>Peso del cliente</label>
-          <div class='calc-inline'>
-            <input type='number' id='calcPeso' inputmode='decimal' step='any' min='0' placeholder='Ej. 180' oninput='calcUpdate()'>
-            <select id='calcPesoUnit' onchange='calcUpdate()'><option value='lb'>libras</option><option value='kg'>kilos</option></select>
-          </div>
-        </div>
-        <div class='calc-row'>
-          <label>Altura del cliente</label>
-          <div class='calc-inline'>
-            <select id='calcAltUnit' onchange='calcModeChange()'><option value='ft'>pies y pulgadas</option><option value='cm'>centímetros</option></select>
-          </div>
-          <div class='calc-inline' id='calcFtBox'>
-            <input type='number' id='calcFt' inputmode='decimal' step='any' min='0' placeholder='pies' oninput='calcUpdate()'>
-            <input type='number' id='calcIn' inputmode='decimal' step='any' min='0' placeholder='pulgadas' oninput='calcUpdate()'>
-          </div>
-          <div class='calc-inline' id='calcCmBox' style='display:none'>
-            <input type='number' id='calcCm' inputmode='decimal' step='any' min='0' placeholder='cm' oninput='calcUpdate()'>
-          </div>
-        </div>
-        <div id='calcResult'></div>
+        <div class='ck-wrap' id='checklistBox'>${renderChecklist()}</div>
       </aside>
     </div>
   `;
@@ -2270,8 +2328,8 @@ function manualCardHtml(m) {
   return `<div class='mp-card' id='mp${m.n}' style='--c:${cardColor(m)}'>
     <div class='mp-head'><span class='mp-num'>${m.n}</span><h3>${escapeHtml(m.t)}</h3></div>
     <div class='mp-grid'>
-      <div class='mp-box'><b>QUÉ MEDIMOS</b><p>${escapeHtml(m.medimos)}</p></div>
-      <div class='mp-box'><b>QUÉ DEBES HACER</b><p>${escapeHtml(m.hacer)}</p></div>
+      <div class='mp-box medimos'><b>QUÉ MEDIMOS</b><p>${escapeHtml(m.medimos)}</p></div>
+      <div class='mp-box hacer'><b>QUÉ DEBES HACER</b><p>${escapeHtml(m.hacer)}</p></div>
       <div class='mp-box good'><b>● BIEN HECHO</b><p>${escapeHtml(m.bien)}</p></div>
       <div class='mp-box bad'><b>✖ TE INVALIDA</b><p>${escapeHtml(m.invalida)}</p></div>
     </div>
@@ -2364,6 +2422,31 @@ function bmiCategory(b) {
   return { label: 'Obesidad grado III', color: '#7f1d1d', msg: 'Tiene muchísimo peso por encima del rango normal.' };
 }
 
+// Categoría del IMC según la edad (adultos OMS; mayores de 65 con criterio ajustado)
+function bmiCategoryByAge(bmi, age) {
+  const base = bmiCategory(bmi);
+  let lo = 18.5, hi = 24.9, range = 'Rango normal', ageNote = '';
+  if (age >= 65) {
+    lo = 23; hi = 29.9; range = 'Rango saludable (65+)';
+    ageNote = 'En mayores de 65 se usa un rango ajustado (aprox. IMC 23–30) y el IMC es menos preciso: referencia, no diagnóstico.';
+    let label, color, msg;
+    if (bmi < 23) { label = 'Bajo peso (65+)'; color = '#2563eb'; msg = 'Está por debajo del rango saludable para su edad y estatura.'; }
+    else if (bmi < 30) { label = 'Peso saludable (65+)'; color = '#047857'; msg = 'Está dentro del rango saludable para su edad y estatura.'; }
+    else if (bmi < 35) { label = 'Obesidad grado I'; color = '#c2410c'; msg = 'Tiene peso por encima del rango saludable para su edad.'; }
+    else if (bmi < 40) { label = 'Obesidad grado II'; color = '#b91c1c'; msg = 'Tiene mucho peso por encima del rango saludable.'; }
+    else { label = 'Obesidad grado III'; color = '#7f1d1d'; msg = 'Tiene muchísimo peso por encima del rango saludable.'; }
+    return { label, color, msg, lo, hi, range, ageNote };
+  }
+  if (age > 0 && age < 18) {
+    ageNote = 'Es menor de 18: el IMC se evalúa con percentiles por edad y sexo, no con estas categorías de adultos.';
+  } else if (age >= 40) {
+    ageNote = 'Con la edad el cuerpo tiende a acumular más grasa con el mismo peso: el IMC es una referencia general.';
+  } else if (!(age > 0)) {
+    ageNote = 'Sin edad: se calcula con la referencia de adultos. Al escribir la edad se recalcula.';
+  }
+  return { label: base.label, color: base.color, msg: base.msg, lo, hi, range, ageNote };
+}
+
 function calcUpdate() {
   const out = byId('calcResult');
   if (!out || !byId('calcPeso')) return;
@@ -2389,9 +2472,11 @@ function calcUpdate() {
   const r0 = (x) => Math.round(x);
   const r1 = (x) => Math.round(x * 10) / 10;
   const bmi = kg / (m * m);
-  const cat = bmiCategory(bmi);
-  const minKg = 18.5 * m * m;
-  const maxKg = 24.9 * m * m;
+  const ageEl = byId('note_edad');
+  const age = ageEl ? parseInt(ageEl.value, 10) : NaN;
+  const cat = bmiCategoryByAge(bmi, age);
+  const minKg = cat.lo * m * m;
+  const maxKg = cat.hi * m * m;
 
   const pesoTxt = pesoUnit === 'lb'
     ? `${r1(pesoVal)} lb = <b>${r1(kg)} kg</b>`
@@ -2402,18 +2487,16 @@ function calcUpdate() {
     : `${r0(cmv)} cm = <b>${m.toFixed(2)} m</b> = ${fi.ft}′ ${fi.inch}″`;
 
   let gap;
-  if (bmi >= 25) {
+  if (bmi > cat.hi) {
     const d = kg - maxKg;
-    gap = `Para llegar al rango normal: bajar aprox. <b>${r0(d * LB_PER_KG)} lb</b> (${r1(d)} kg).`;
-  } else if (bmi < 18.5) {
+    gap = `Para llegar al ${cat.range.toLowerCase()}: bajar aprox. <b>${r0(d * LB_PER_KG)} lb</b> (${r1(d)} kg).`;
+  } else if (bmi < cat.lo) {
     const d = minKg - kg;
-    gap = `Para llegar al rango normal: subir aprox. <b>${r0(d * LB_PER_KG)} lb</b> (${r1(d)} kg).`;
+    gap = `Para llegar al ${cat.range.toLowerCase()}: subir aprox. <b>${r0(d * LB_PER_KG)} lb</b> (${r1(d)} kg).`;
   } else {
-    gap = 'Está dentro del rango normal para su estatura.';
+    gap = 'Está dentro del rango para su estatura.';
   }
-  const ageEl = byId('note_edad');
-  const age = ageEl ? parseInt(ageEl.value, 10) : NaN;
-  const warnAge = age > 0 && age < 18 ? `<div class='calc-warn'>Es menor de 18: el IMC de adultos no aplica igual.</div>` : '';
+  const warnAge = cat.ageNote ? `<div class='calc-warn'>${cat.ageNote}</div>` : '';
   const pos = Math.max(0, Math.min(100, (bmi - 15) / 30 * 100));
 
   out.innerHTML = `
@@ -2425,7 +2508,7 @@ function calcUpdate() {
     </div>
     <div class='bmi-scale'><div class='bmi-mark' style='left:${pos}%'></div></div>
     <p class='calc-note'>${cat.msg}</p>
-    <p class='calc-note'><b>Rango normal</b> para su estatura: ${r0(minKg * LB_PER_KG)}–${r0(maxKg * LB_PER_KG)} lb (${r0(minKg)}–${r0(maxKg)} kg).</p>
+    <p class='calc-note'><b>${cat.range}</b> para su estatura: ${r0(minKg * LB_PER_KG)}–${r0(maxKg * LB_PER_KG)} lb (${r0(minKg)}–${r0(maxKg)} kg).</p>
     <p class='calc-note'>${gap}</p>
     ${warnAge}
     <p class='calc-note' style='opacity:.75'>Referencia general (IMC de adultos, OMS). No es un diagnóstico.</p>`;
@@ -2442,6 +2525,371 @@ function clearCallTools() {
   try { localStorage.removeItem(CALC_KEY); } catch (e) {}
   refreshChecklist();
 }
+
+// ===== 11. OBJECIONES COMUNES (respuestas ligadas al producto) =====
+const OBJ_GROUPS = ['💰 Precio y dinero', '⏳ Tiempo y postergación', '👥 Consultar con otros', '🤝 Confianza y dudas', '💳 Pago y envío', '🚪 Rechazo directo'];
+const OBJ_COLORS = ['#dc2626', '#d97706', '#7c3aed', '#0f766e', '#2563eb', '#475569'];
+let objProd = null, objGroup = -1, objCur = null;
+
+const OBJ_PERFIL = {
+  'Control de Peso': { meta: 'bajar de peso y sentirte con más control', dolor: 'seguir con el mismo peso y la misma frustración', otros: 'tu pareja o tu familia', ing: true,
+    vp: '¿Cuánto has gastado ya en intentos que no se sostuvieron? Esto es un plan concreto, con una promoción pensada para empezar bien.',
+    gancho: 'cada semana que pasa sin empezar es una semana más sin avanzar' },
+  'Salud Masculina': { meta: 'cuidar tu salud y sentirte con más seguridad', dolor: 'seguir postergando algo que te preocupa', otros: 'tu pareja', ing: true,
+    vp: 'Es una inversión en cuidarte y en sentirte con más seguridad, y hoy tiene precio de promoción.',
+    gancho: 'postergarlo solo alarga la preocupación' },
+  'Fajas y Moldeo': { meta: 'verte y sentirte mejor con tu figura', dolor: 'seguir escondiendo tu figura con ropa suelta', otros: 'tu pareja o una amiga', ing: false,
+    vp: 'Una prenda así la usas todos los días, y la ropa te queda diferente desde que te la pones.',
+    gancho: 'mientras esperas, sigues sin la comodidad de verte como quieres' },
+  'Cuidado Facial': { meta: 'cuidar tu piel y lucir mejor', dolor: 'seguir viéndote al espejo con la misma inconformidad', otros: 'tu familia', ing: false,
+    vp: 'Es parte de tu rutina diaria de cuidado, y hoy la promoción te deja más de una pieza.',
+    gancho: 'el cuidado de la piel se nota con constancia, y empezar hoy cuenta' },
+  'Cuidado Capilar': { meta: 'cuidar tu cabello', dolor: 'seguir viendo tu cabello igual de debilitado', otros: 'tu pareja', ing: false,
+    vp: 'Para el cabello lo que cuenta es la constancia, por eso la promoción trae más de una pieza.',
+    gancho: 'el cabello se cuida con constancia y cada mes sin empezar se pierde' },
+  'Bienestar y Fe': { meta: 'llevar contigo un símbolo de fe y protección', dolor: 'dejar pasar esta campaña de fe', otros: 'tu familia', ing: false,
+    vp: 'No es un gasto: es algo que llevas contigo todos los días, o que regalas a quien más quieres.',
+    gancho: 'esta campaña es por tiempo limitado' }
+};
+const OBJ_PERFIL_DEF = { meta: 'lograr tu objetivo', dolor: 'seguir igual', otros: 'tu familia', ing: false, vp: 'Es una inversión en ti, con precio de promoción hoy.', gancho: 'esperar no cambia nada' };
+
+function objFirst(t, max) {
+  const lines = String(t == null ? '' : t).replace(/<[^>]*>/g, ' ').split(/\r?\n/)
+    .map((s) => s.trim().replace(/^[-•✔✓*·\d.)\s]+/, '').trim()).filter(Boolean);
+  let s = lines[0] || '';
+  s = s.replace(/[.:;,\s]+$/, '');
+  if (s.length > max) { s = s.slice(0, max); s = s.slice(0, s.lastIndexOf(' ') > 40 ? s.lastIndexOf(' ') : max).replace(/[.:;,\s]+$/, '') + '…'; }
+  return s;
+}
+
+function objCtx(p) {
+  const pf = OBJ_PERFIL[p.categoria] || OBJ_PERFIL_DEF;
+  const pr = String(p.precio == null ? '' : p.precio).trim();
+  const promo = String(p.promocion || '').trim();
+  const mm = promo.match(/m[ií]n(?:imo|\.)?[^$]*\$\s*(\d+)/i);
+  const pk = promo.replace(/\s*\(.*?\)\s*/g, ' ').replace(/^.*:\s*/, '').replace(/\s+/g, ' ').trim() || 'la promoción';
+  return Object.assign({}, pf, {
+    n: p.nombre || 'el producto', cat: p.categoria || '',
+    pr: pr ? (/^\$/.test(pr) ? pr : '$' + pr) : 'el precio de promoción',
+    pk, min: mm ? '$' + mm[1] : '',
+    ben: objFirst(p.beneficios, 110), fun: objFirst(p.funcion, 120), uso: objFirst(p.uso, 120),
+    cond: objFirst(p.condicion, 120), comp: objFirst(p.componentes, 160).replace(/^[^A-Za-zÁÉÍÓÚáéíóúñÑ0-9]+/, '')
+  });
+}
+
+const objPiso = (c) => (c.min ? ' Piso de esta promoción: ' + c.min + ' (solo si ya agotaste valor y hay cierre hoy).' : '');
+const objBen = (c) => (c.ben ? ' Lo que te llevas con ' + c.n + ': ' + c.ben + '.' : '');
+const OBJ_PAGO = ' Escalera de pago: tarjeta (crédito/débito) → Zelle → Money Order solo tras agotar las anteriores.';
+
+const OBJECIONES = [
+  // ---- 0 PRECIO Y DINERO ----
+  { id: 'nodinero', g: 0, t: 'No tengo dinero', a: (c) => ({
+    s: 'Te entiendo, nadie quiere gastar de más. Por eso mismo quiero que lo que inviertas sí valga la pena.',
+    p: 'Hoy ' + c.n + ' te queda en ' + c.pr + ' con la promoción (' + c.pk + '). ' + c.vp + ' Puedes pagarlo con la tarjeta de crédito o débito que tengas disponible.',
+    q: '¿Con cuál tarjeta te queda más cómodo dejarlo listo hoy, crédito o débito?',
+    x: 'Dime con cuánto cuentas exactamente y miro qué opción de la promoción te puedo habilitar. ' + c.gancho.charAt(0).toUpperCase() + c.gancho.slice(1) + '.',
+    tip: 'Averigua si es falta real de dinero o una excusa: pregunta cuánto tiene disponible.' + OBJ_PAGO + objPiso(c) }) },
+  { id: 'caro', g: 0, t: 'Está muy caro', a: (c) => ({
+    s: 'Entiendo, y está bien que compares. Lo importante es qué recibes por lo que pagas.',
+    p: 'Con ' + c.n + ' no pagas una sola pieza: la promoción de hoy es ' + c.pk + ' por ' + c.pr + '. ' + c.vp + (c.ben ? ' Recuerda: ' + c.ben + '.' : ''),
+    q: '¿Qué te parece caro, el total o cómo pagarlo? Si lo resolvemos, ¿lo dejamos listo hoy?',
+    x: 'Repártelo en el tiempo que lo vas a usar: es poco frente a ' + c.dolor + '. ¿Lo dejamos con tu tarjeta?',
+    tip: 'Nunca bajes el precio a la primera: primero valor, luego promoción.' + objPiso(c) }) },
+  { id: 'alcanza', g: 0, t: 'Este mes no me alcanza', a: (c) => ({
+    s: 'Gracias por decírmelo con confianza. Muchas personas empiezan justo en un mes ajustado, porque ' + c.dolor + ' también tiene un costo.',
+    p: 'Hoy la promoción de ' + c.n + ' (' + c.pk + ') queda en ' + c.pr + ', el mejor precio que manejo. Con tarjeta de crédito no tienes que sacar efectivo hoy.',
+    q: '¿Tienes una tarjeta de crédito a la mano para dejarlo listo?',
+    x: 'Si prefieres, vemos si Zelle te funciona mejor.',
+    tip: 'Ofrece primero tarjeta, luego Zelle.' + OBJ_PAGO }) },
+  { id: 'cobrar', g: 0, t: 'Llámame cuando me paguen / cuando cobre', a: (c) => ({
+    s: 'Perfecto, que tengas un pago cerca es buena noticia.',
+    p: 'La promoción de ' + c.n + ' (' + c.pr + ') es de hoy y no puedo asegurarte que mañana siga igual. Si tienes aunque sea una tarjeta con espacio, lo dejamos aprobado hoy y no pierdes la promoción.',
+    q: '¿Qué tarjeta tienes disponible ahora?',
+    x: 'Si no hay forma hoy, dime el día exacto del pago y la hora a la que te llamo, y lo anoto.',
+    tip: 'Si de verdad no hay medio de pago, agenda día y hora exactos y anótalo.' + OBJ_PAGO }) },
+  { id: 'otrolado', g: 0, t: 'Lo vi más barato en otro lado', a: (c) => ({
+    s: 'Haces bien en comparar. Dime, ¿era exactamente ' + c.n + ' o uno parecido?',
+    p: 'Cuando es parecido no siempre es lo mismo. Con nosotros ' + c.n + ' viene con ' + c.pk + ' por ' + c.pr + ', y te atiende alguien si tienes dudas.' + (c.fun ? ' ' + c.n + ': ' + c.fun + '.' : ''),
+    q: 'Si lo que tengo aquí cubre lo que buscas (' + c.meta + '), ¿lo dejamos hoy?',
+    x: 'Compara qué incluye cada uno y quién responde si algo falla.',
+    tip: 'No hables mal de la competencia: refuerza valor y atención.' + objPiso(c) }) },
+  { id: 'gaste', g: 0, t: 'Ya gasté mucho / tengo otros gastos', a: (c) => ({
+    s: 'Te entiendo, hay prioridades y hay que cuidar el dinero.',
+    p: 'Por eso no te propongo nada grande: ' + c.n + ' queda en ' + c.pr + ' con ' + c.pk + ', y es para ' + c.meta + '. ' + c.vp,
+    q: '¿Prefieres dejarlo hoy con tarjeta o con Zelle?',
+    x: 'Si hoy no puedes con el total, dime cuánto sí y vemos.',
+    tip: 'Reencuadra: de gasto a prioridad.' + objPiso(c) }) },
+  { id: 'descuento', g: 0, t: '¿Me haces descuento?', a: (c) => ({
+    s: 'Claro, déjame ver qué puedo hacer por ti, pero necesito que me ayudes a cerrarlo hoy.',
+    p: 'Hoy la promoción de ' + c.n + ' es ' + c.pk + ' por ' + c.pr + '. Si lo dejamos aprobado ahora mismo, reviso la mejor opción disponible para ti.',
+    q: 'Si logro mejorarte el precio, ¿lo pagas ahora con tu tarjeta?',
+    x: 'Es lo mejor que puedo hacer solo si lo cerramos en esta llamada.',
+    tip: 'Cada rebaja debe ir con un compromiso de cierre hoy. No regales el piso.' + objPiso(c) }) },
+
+  // ---- 1 TIEMPO Y POSTERGACIÓN ----
+  { id: 'pensarlo', g: 1, t: 'Déjame pensarlo', a: (c) => ({
+    s: 'Claro que sí, es una decisión importante. Casi siempre que alguien dice que lo va a pensar es porque le queda alguna duda.',
+    p: c.n + ' es para ' + c.meta + ' y la promoción de hoy (' + c.pk + ' por ' + c.pr + ') es de hoy.' + (c.ben ? ' ' + c.ben + '.' : ''),
+    q: '¿Qué es lo que quieres pensar, el producto o el precio? Resolvámoslo ahora y lo dejamos listo.',
+    x: 'Si esperas, ' + c.dolor + ' sigue igual: ' + c.gancho + '. Yo te acompaño ahora mismo con el pedido.',
+    tip: 'Manual: nunca aceptes "pensarlo", es una duda disfrazada. Aplica 3 acciones: sensibilizar, propuesta concreta y pregunta de cierre.' }) },
+  { id: 'luego', g: 1, t: 'Llámame luego / otro día', a: (c) => ({
+    s: 'Con gusto, no quiero quitarte tiempo.',
+    p: 'Solo necesito un minuto para dejar asegurada tu promoción de ' + c.n + ' (' + c.pr + '). Después de eso ya no te molesto.',
+    q: '¿Me regalas ese minuto ahora y lo cerramos?',
+    x: 'Si de verdad no puedes ahora, dime día y hora exactos para llamarte.',
+    tip: 'Si es agenda real, fija día y hora y anótalos; si es excusa, vuelve al valor.' }) },
+  { id: 'ocupado', g: 1, t: 'Estoy ocupado', a: (c) => ({
+    s: 'Te entiendo, no te quito más de un minuto.',
+    p: 'Directo: ' + c.n + ' es para ' + c.meta + ' y hoy tiene la promoción (' + c.pk + ') en ' + c.pr + '. Con tu tarjeta lo dejo listo en un par de minutos.',
+    q: '¿Tienes tu tarjeta cerca?',
+    x: 'Si ahora de verdad no puedes, ¿te llamo en 15 o 30 minutos? ¿A qué hora te sirve?',
+    tip: 'Distingue ocupado real de desinterés. Si es real, agenda hora exacta.' }) },
+  { id: 'trabajando', g: 1, t: 'Estoy trabajando', a: (c) => ({
+    s: 'Gracias por contestar aun estando en el trabajo.',
+    p: 'En 2 minutos te explico lo esencial de ' + c.n + ' (' + c.meta + ') y, si te interesa, lo dejamos listo con tu tarjeta.',
+    q: '¿Puedes darme 2 minutos ahora o prefieres que te llame en tu descanso? ¿A qué hora?',
+    x: 'Si te llamo en tu descanso, ¿qué hora exacta es?',
+    tip: 'Respeta el trabajo del cliente: ofrece hora concreta. No alargues la llamada.' }) },
+  { id: 'manejando', g: 1, t: 'Estoy manejando', a: (c) => ({
+    s: 'Gracias por contestar. Por tu seguridad, no sigamos hablando mientras manejas.',
+    p: 'Dime a qué hora puedo llamarte para explicarte ' + c.n + ' con calma.',
+    q: '¿A qué hora te llamo hoy?',
+    x: '',
+    tip: 'No vendas a alguien que está manejando: agenda hora, anótala y cuelga.' }) },
+  { id: 'fuera', g: 1, t: 'Estoy fuera del país', a: (c) => ({
+    s: 'Gracias por avisarme.',
+    p: 'Lo importante es dónde se recibiría ' + c.n + '. ¿Hay una dirección en Estados Unidos donde alguien de confianza pueda retirarlo? Con USPS se retira con identificación.',
+    q: '¿A qué dirección en EE. UU. lo dejamos?',
+    x: 'Si no hay dirección en EE. UU., dime cuándo regresas y te llamo ese día con la promoción vigente.',
+    tip: 'No prometas envíos internacionales: confirma con tu supervisor. Anota la fecha de regreso.' }) },
+  { id: 'momento', g: 1, t: 'No es buen momento', a: (c) => ({
+    s: 'Entiendo, a veces el momento no ayuda.',
+    p: 'Justo por eso: ' + c.n + ' es para ' + c.meta + ', y ' + c.gancho + '. Hoy la promoción (' + c.pk + ') está en ' + c.pr + '.',
+    q: '¿Qué tendría que pasar para que sea buen momento? Si es cuestión de tiempo, lo dejamos listo hoy.',
+    x: 'Si hoy es imposible, ¿qué día y hora te llamo?',
+    tip: 'Pregunta qué lo haría buen momento: suele revelar la objeción real (precio, tiempo o duda).' }) },
+  { id: 'mensaje', g: 1, t: 'Mándame la información por mensaje o correo', a: (c) => ({
+    s: 'Claro, con gusto te la explico.',
+    p: 'Para no darte algo genérico, dime qué es lo que más te interesa de ' + c.n + '; te lo explico en 1 minuto y, si te encaja, lo dejamos listo hoy.' + objBen(c),
+    q: 'Entonces, ¿lo que más te interesa es ' + c.meta + '?',
+    x: 'Si prefieres, te lo cuento ahora por teléfono: es más rápido que leerlo.',
+    tip: 'Mandar información suele perder la venta. Reconduce a cerrar en la llamada y no prometas envíos de catálogos sin autorización.' }) },
+  { id: 'esperar', g: 1, t: 'Voy a esperar a ver si hay mejor oferta', a: (c) => ({
+    s: 'Lo entiendo, todos queremos el mejor precio.',
+    p: 'La promoción de ' + c.n + ' (' + c.pk + ' por ' + c.pr + ') ya está al mejor nivel que manejo hoy y no puedo garantizarte que mañana siga.',
+    q: '¿Lo aseguramos hoy con tu tarjeta?',
+    x: c.gancho.charAt(0).toUpperCase() + c.gancho.slice(1) + '.',
+    tip: 'No inventes promociones futuras ni fechas de cambio de precio.' + objPiso(c) }) },
+
+  // ---- 2 CONSULTAR CON OTROS ----
+  { id: 'consultar', g: 2, t: 'Tengo que consultarlo', a: (c) => ({
+    s: 'Me parece muy bien consultar las decisiones importantes.',
+    p: 'Para que sea fácil, te resumo: ' + c.n + ' es para ' + c.meta + '; la promoción es ' + c.pk + ' por ' + c.pr + '.' + (c.ben ? ' ' + c.ben + '.' : ''),
+    q: '¿La persona con quien lo consultas está contigo ahora? Si quieres, me la pasas y se lo explico en un minuto.',
+    x: 'Si esa persona dijera que sí, ¿lo dejarías listo hoy?',
+    tip: 'Descubre si decide solo y si la duda es de dinero o de confianza.' }) },
+  { id: 'pareja', g: 2, t: 'Tengo que hablarlo con mi pareja', a: (c) => ({
+    s: 'Qué bueno que lo conversas en pareja.',
+    p: 'Cuéntale que ' + c.n + ' es para ' + c.meta + '. Si quieres lo ponemos en altavoz y yo le explico en un minuto.',
+    q: '¿Está cerca para que le explique ahora?',
+    x: '¿Qué crees que te diría? Resolvamos ese punto y lo dejamos hoy.',
+    tip: 'Pide hablar con la pareja en la misma llamada.' }) },
+  { id: 'medico', g: 2, t: 'Tengo que preguntarle a mi médico', a: (c) => ({
+    s: 'Muy buena idea: si tomas medicamentos o tienes una condición, tu médico es quien mejor te orienta.',
+    p: c.ing
+      ? 'Aclaro que no hacemos promesas médicas. Si lo dejas hoy con la promoción (' + c.pr + '), el envío tarda unos días y puedes consultarle antes de empezar a usar ' + c.n + '.'
+      : 'Si tienes alguna condición específica, comenta con tu médico antes de usar ' + c.n + '. Hoy puedes asegurar la promoción (' + c.pr + ') y revisarlo con calma.',
+    q: '¿Te parece si dejamos asegurada la promoción hoy y lo consultas antes de usarlo?',
+    x: '',
+    tip: 'Nunca des consejo médico ni garantías de salud. Si menciona medicamentos o una condición, recomienda siempre al médico.' }) },
+  { id: 'familia', g: 2, t: 'Tengo que consultarlo con mi familia', a: (c) => ({
+    s: 'Se nota que tu familia es importante para ti.',
+    p: 'Te propongo algo: explícales que ' + c.n + ' es para ' + c.meta + ' y que la promoción de hoy (' + c.pk + ') está en ' + c.pr + '. Si quieres, me los pasas y les explico.',
+    q: '¿Hay alguien cerca con quien lo podamos hablar ahora mismo?',
+    x: 'Si lo consultas y todos dicen que sí, ¿lo dejamos listo hoy?',
+    tip: 'Si decide la familia, intenta incluirlos en la misma llamada.' }) },
+
+  // ---- 3 CONFIANZA Y DUDAS ----
+  { id: 'estafa', g: 3, t: 'No confío / ¿es una estafa?', a: (c) => ({
+    s: 'Haces bien en preguntar. Hoy hay mucho engaño y es lo correcto.',
+    p: 'Esta llamada es grabada para proteger tu compra y garantizar el servicio. Tu pedido de ' + c.n + ' queda registrado y se envía por USPS: lo retiras tú con tu identificación.',
+    q: 'Con eso más claro, ¿empezamos con tu pedido de ' + c.n + '?',
+    x: 'Dime qué te daría más tranquilidad y te lo explico paso a paso.',
+    tip: 'Al mencionar la grabación usa "beneficio + política", nunca "por calidad". Sin garantías médicas.' }) },
+  { id: 'llegara', g: 3, t: '¿Cómo sé que me va a llegar?', a: (c) => ({
+    s: 'Es una duda muy válida.',
+    p: 'El envío de ' + c.n + ' es por USPS: el paquete queda registrado, tarda de 3 a 5 días y lo retiras con tu identificación.',
+    q: '¿A qué dirección lo dejamos para que lo retires?',
+    x: 'Lo registramos a tu nombre para que solo tú lo retires.',
+    tip: 'USPS es la opción 1 (retiro con ID, 3 a 5 días, registrado). UPS es la excepción: no la ofrezcas primero.' }) },
+  { id: 'garantia', g: 3, t: '¿Tiene garantía o devolución?', a: (c) => ({
+    s: 'Buena pregunta, es bueno saberlo antes de comprar.',
+    p: (c.cond && /garant|devol|reembols|d[ií]as|\d/i.test(c.cond)) ? 'Condiciones de ' + c.n + ': ' + c.cond + '.' : 'Te confirmo las condiciones de ' + c.n + ' antes de cerrar el pedido.',
+    q: 'Con eso claro, ¿lo dejamos listo hoy?',
+    x: '',
+    tip: 'No inventes garantías: usa solo la ficha del producto (campo Condición) y la política vigente de la empresa.' }) },
+  { id: 'funciona', g: 3, t: '¿Funciona de verdad?', a: (c) => ({
+    s: 'Es normal querer estar seguro.',
+    p: 'Sin prometerte resultados (cada persona es distinta): ' + c.n + (c.fun ? ' ' + c.fun : ' está pensado para ' + c.meta) + '.' + (c.uso ? ' Uso: ' + c.uso + '.' : ''),
+    q: '¿Te parece si lo pruebas con la promoción de hoy?',
+    x: objBen(c).trim(),
+    tip: 'Sin garantías médicas ni resultados prometidos. Habla de lo que dice la ficha.' }) },
+  { id: 'efectos', g: 3, t: '¿Tiene efectos secundarios?', a: (c) => ({
+    s: 'Muy buena pregunta, cuidar tu salud es lo primero.',
+    p: c.ing
+      ? 'No soy médico ni puedo darte consejo médico. Si tomas medicamentos o tienes una condición, consúltalo con tu doctor antes de empezar.' + (c.comp ? ' Componentes: ' + c.comp + '.' : '')
+      : 'Revisa los componentes' + (c.comp ? ' (' + c.comp + ')' : '') + ' y, si tienes alergias o alguna condición, consúltalo con tu médico.',
+    q: '¿Quieres que te lea los componentes de ' + c.n + ' para que lo valides con tranquilidad?',
+    x: '',
+    tip: 'No des consejo médico. Si pregunta por medicamentos, remite siempre al médico.' }) },
+  { id: 'numero', g: 3, t: '¿Cómo consiguieron mi número?', a: (c) => ({
+    s: 'Es válido preguntarlo y tu privacidad es importante.',
+    p: 'No tengo ahora el detalle exacto del origen. Lo que sí puedo hacer es anotar que no te contacten si lo prefieres. Si te parece, te cuento en un minuto de ' + c.n + ' y decides.',
+    q: '¿Me das un minuto para contarte de qué se trata?',
+    x: '',
+    tip: 'No inventes de dónde salió el número. Si exige que lo borren, anótalo como "no llamar" y despídete.' }) },
+  { id: 'yacompre', g: 3, t: 'Ya compré algo igual y no me funcionó', a: (c) => ({
+    s: 'Lamento esa experiencia, entiendo la desconfianza.',
+    p: 'Cada producto es distinto: ' + c.n + (c.fun ? ' ' + c.fun : ' es para ' + c.meta) + '.' + (c.uso ? ' Cómo se usa: ' + c.uso + '.' : ''),
+    q: '¿Qué te faltó en esa compra? Aquí te explicamos cómo usarlo bien.',
+    x: 'Si quieres, empezamos con la promoción de hoy (' + c.pk + ').',
+    tip: 'Pregunta qué pasó antes: la respuesta te dice qué reforzar.' }) },
+  { id: 'nocreo', g: 3, t: 'No creo en estos productos', a: (c) => ({
+    s: 'Respeto tu opinión, y es mejor ser prudente que dejarse llevar.',
+    p: 'No te pido que creas: te pido que lo pruebes. ' + c.n + (c.fun ? ' ' + c.fun : ' es para ' + c.meta) + '.',
+    q: '¿Qué tendría que pasar para que te dieras la oportunidad?',
+    x: 'Es tu decisión; la promoción de hoy queda en ' + c.pr + '.',
+    tip: 'No discutas: escucha, reconoce y vuelve al beneficio.' }) },
+
+  // ---- 4 PAGO Y ENVÍO ----
+  { id: 'sintarjeta', g: 4, t: 'No tengo tarjeta', a: (c) => ({
+    s: 'No hay problema, hay otras formas.',
+    p: '¿Tienes tarjeta de débito de cualquier banco? Funciona igual que una de crédito. Si tampoco, lo vemos por Zelle.',
+    q: '¿Cuál tienes a la mano, débito o Zelle?',
+    x: 'Con ' + c.n + ' en ' + c.pr + ' lo dejamos listo en minutos.',
+    tip: 'Money Order solo si agotaste tarjeta y Zelle.' + OBJ_PAGO }) },
+  { id: 'alllegar', g: 4, t: '¿Puedo pagar cuando me llegue?', a: (c) => ({
+    s: 'Entiendo que quieras tenerlo primero en tus manos.',
+    p: 'Para despachar el pedido de ' + c.n + ' el pago se hace antes del envío. Con tarjeta queda listo en minutos.',
+    q: '¿Lo dejamos con tu tarjeta de crédito o de débito?',
+    x: 'Si no tienes tarjeta, vemos Zelle.',
+    tip: 'Preguntar "¿se puede pagar al llegar?" NO es una objeción manifiesta: sigue la escalera.' + OBJ_PAGO }) },
+  { id: 'enviotiempo', g: 4, t: '¿Cuánto tarda y cómo lo recibo?', a: (c) => ({
+    s: 'Buena pregunta.',
+    p: 'El envío de ' + c.n + ' es por USPS, tarda de 3 a 5 días y lo retiras con tu identificación; el paquete queda registrado.',
+    q: '¿A qué dirección lo dejamos?',
+    x: '',
+    tip: 'USPS es la opción 1; UPS solo como excepción.' }) },
+  { id: 'direccion', g: 4, t: 'No hay nadie en casa / no tengo dirección fija', a: (c) => ({
+    s: 'No te preocupes.',
+    p: 'Con USPS no necesitas que alguien esté en casa: retiras tu pedido de ' + c.n + ' con tu identificación.',
+    q: '¿Cuál es la dirección más cercana donde te sirva recibirlo?',
+    x: '',
+    tip: 'Confirma dirección y datos de contacto. No prometas lo que no esté en la política.' }) },
+  { id: 'costoenvio', g: 4, t: '¿Cobran envío o algo extra?', a: (c) => ({
+    s: 'Es bueno que lo preguntes.',
+    p: 'La promoción de ' + c.n + ' es ' + c.pk + ' por ' + c.pr + '. Te confirmo el total antes de procesar el pago, sin sorpresas.',
+    q: '¿Lo dejamos listo con tu tarjeta?',
+    x: '',
+    tip: 'No inventes cargos ni gratuidades: usa solo la política vigente.' }) },
+
+  // ---- 5 RECHAZO DIRECTO ----
+  { id: 'nointeresa', g: 5, t: 'No me interesa', a: (c) => ({
+    s: 'Gracias por decírmelo claro. Solo dame 20 segundos para ver si es por precio, por tiempo o por el producto.',
+    p: c.n + ' es para ' + c.meta + '. Si no es lo que buscas lo dejamos, pero antes te cuento la promoción de hoy: ' + c.pk + ' por ' + c.pr + '.',
+    q: '¿Qué es lo que menos te convence?',
+    x: 'Si ya lo decidiste firmemente, lo respeto y te agradezco tu tiempo.',
+    tip: 'Un "no" suele ser una duda disfrazada: indaga una vez; si el rechazo es firme, cierra con amabilidad.' }) },
+  { id: 'yatengo', g: 5, t: 'Ya tengo uno parecido', a: (c) => ({
+    s: 'Qué bien que ya te cuidas.',
+    p: 'Lo que distingue a ' + c.n + (c.ben ? ': ' + c.ben : ': es para ' + c.meta) + '. Hoy tiene la promoción ' + c.pk + ' por ' + c.pr + '.',
+    q: '¿Qué te gustaría mejorar de lo que ya usas?',
+    x: '',
+    tip: 'Pregunta qué usa y qué le falta; no compares con marcas.' }) },
+  { id: 'nonecesito', g: 5, t: 'No lo necesito', a: (c) => ({
+    s: 'Te entiendo, no hay que comprar lo que no hace falta.',
+    p: 'Dime, ¿hay algo de ' + c.meta + ' que te gustaría mejorar? Porque para eso está pensado ' + c.n + '.',
+    q: '¿Qué es lo que más te gustaría cambiar?',
+    x: 'Si lo ves distinto en otro momento, la promoción de hoy es ' + c.pr + '.',
+    tip: 'Convierte el "no lo necesito" en una pregunta sobre su objetivo.' }) },
+  { id: 'dnc', g: 5, t: 'No me llamen más / quítenme de la lista', a: (c) => ({
+    s: 'Entendido, y lo respeto.',
+    p: 'Voy a anotar tu número para que no te contacten más. Gracias por tu tiempo y que tengas buen día.',
+    q: '',
+    x: '',
+    tip: 'Respeta siempre una solicitud de no llamar: no insistas ni ofrezcas nada más; repórtalo según el procedimiento.' }) },
+  { id: 'cuelga', g: 5, t: 'Molesto / quiere colgar', a: (c) => ({
+    s: 'Lamento molestarte, no es mi intención.',
+    p: 'Dame solo 30 segundos: si ' + c.n + ' no te interesa, no insisto.',
+    q: '¿Me permites contarte en 30 segundos de qué se trata?',
+    x: 'Si prefieres, lo dejamos aquí. Gracias por tu tiempo.',
+    tip: 'Baja el ritmo, baja el tono y pide permiso. Si dice que no, despídete con amabilidad.' }) }
+];
+
+function objProduct() {
+  return PRODUCTS.find((p) => String(p.item) === String(objProd)) || PRODUCTS[0];
+}
+
+function renderObjecionesView(prod) {
+  if (objProd == null || !PRODUCTS.some((p) => String(p.item) === String(objProd))) objProd = prod.item;
+  const cur = objProduct();
+  const c = objCtx(cur);
+  const prods = PRODUCTS.map((p) =>
+    '<button class="obj-prod' + (String(p.item) === String(objProd) ? ' active' : '') + '" data-item="' + escapeHtml(String(p.item)) + '" onclick="setObjProduct(this.dataset.item)">' + escapeHtml(p.nombre) + '</button>').join('');
+  const groups = ['<button class="obj-prod' + (objGroup === -1 ? ' active' : '') + '" onclick="setObjGroup(-1)">Todas (' + OBJECIONES.length + ')</button>']
+    .concat(OBJ_GROUPS.map((g, i) => '<button class="obj-prod' + (objGroup === i ? ' active' : '') + '" onclick="setObjGroup(' + i + ')">' + escapeHtml(g) + ' (' + OBJECIONES.filter((o) => o.g === i).length + ')</button>')).join('');
+  const chips = OBJECIONES.map((o, i) => ({ o, i })).filter((x) => objGroup === -1 || x.o.g === objGroup)
+    .map((x) => '<button class="obj-chip" style="--c:' + OBJ_COLORS[x.o.g] + '" onclick="openObjection(' + x.i + ')">' + escapeHtml(x.o.t) + '<small>' + escapeHtml(OBJ_GROUPS[x.o.g]) + '</small></button>').join('');
+  return '<div class="obj-wrap">' +
+    '<div class="obj-menu-title">1 · Producto de la llamada</div><div class="obj-products">' + prods + '</div>' +
+    '<div class="obj-menu-title">2 · Tipo de objeción</div><div class="obj-groups">' + groups + '</div>' +
+    '<div class="obj-menu-title">3 · Toca una objeción para ver la respuesta de ' + escapeHtml(cur.nombre) + ' (' + escapeHtml(c.pr) + ')</div>' +
+    '<div class="obj-grid">' + chips + '</div></div>';
+}
+
+function setObjProduct(item) { objProd = item; renderDetail(); }
+function setObjGroup(i) { objGroup = i; renderDetail(); }
+
+function objList() { return OBJECIONES.map((o, i) => i).filter((i) => objGroup === -1 || OBJECIONES[i].g === objGroup); }
+
+function openObjection(i) {
+  const o = OBJECIONES[i];
+  if (!o) return;
+  objCur = i;
+  const p = objProduct();
+  const a = o.a(objCtx(p));
+  byId('objTag').textContent = OBJ_GROUPS[o.g] + ' · ' + p.nombre;
+  byId('objTitle').textContent = '“' + o.t + '”';
+  let h = '<div class="obj-step s1"><b>1 · SENSIBILIZA (qué decir primero)</b><p>' + escapeHtml(a.s) + '</p></div>' +
+    '<div class="obj-step s2"><b>2 · PROPUESTA CONCRETA</b><p>' + escapeHtml(a.p) + '</p></div>';
+  if (a.q) h += '<div class="obj-step s3"><b>3 · PREGUNTA DE CIERRE</b><p>' + escapeHtml(a.q) + '</p></div>';
+  if (a.x) h += '<div class="obj-step s4"><b>SI INSISTE</b><p>' + escapeHtml(a.x) + '</p></div>';
+  if (a.tip) h += '<div class="obj-tip">💡 <b>Para ti:</b> ' + escapeHtml(a.tip) + '</div>';
+  byId('objBody').innerHTML = h;
+  byId('objModal').classList.add('open');
+}
+
+function objStep(dir) {
+  const l = objList();
+  if (!l.length) return;
+  let pos = l.indexOf(objCur);
+  pos = pos < 0 ? 0 : (pos + dir + l.length) % l.length;
+  openObjection(l[pos]);
+}
+
+function copyObjection() {
+  const o = OBJECIONES[objCur];
+  if (!o) return;
+  const a = o.a(objCtx(objProduct()));
+  const txt = [a.s, a.p, a.q].filter(Boolean).join('\n\n');
+  const done = () => showToast('Respuesta copiada');
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, done);
+  else done();
+}
+
+function closeObjection() { const m = byId('objModal'); if (m) m.classList.remove('open'); }
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeObjection(); });
 
 // Inicialización
 applyTheme(localStorage.getItem("rd_theme") === "dark" ? "dark" : "light");
