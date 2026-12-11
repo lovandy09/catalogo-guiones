@@ -969,6 +969,32 @@
 [data-theme="dark"] .obj-tag { background: #4c1d95; color: #ede9fe; }
 .obj-tip { font-size: .82rem; color: var(--text-soft); background: var(--panel-warm); border: 1px dashed var(--border); border-radius: 10px; padding: 8px 10px; margin-bottom: 10px; line-height: 1.5; }
 .obj-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: space-between; }
+
+/* ===== Objeciones: panel izquierdo + ventana flotante ===== */
+.obj-side { display: flex; flex-direction: column; gap: 6px; }
+.btn-xs { padding: 4px 9px; font-size: .75rem; }
+.obj-search { width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--panel-warm); color: var(--text); font-size: .9rem; margin: 2px 0 6px; }
+.obj-sec { font-size: .68rem; font-weight: 800; letter-spacing: .05em; color: var(--muted); text-transform: uppercase; margin: 8px 2px 2px; }
+.obj-item { display: block; width: 100%; text-align: left; border: 1px solid var(--border); border-left: 5px solid var(--c, #7c3aed); background: var(--panel-warm); color: var(--text); border-radius: 10px; padding: 9px 11px; font-weight: 700; font-size: .84rem; cursor: pointer; line-height: 1.3; margin-bottom: 5px; }
+.obj-item:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.obj-item.active { background: var(--c, #7c3aed); color: #fff; }
+.obj-more summary { cursor: pointer; font-weight: 800; font-size: .8rem; color: var(--muted); padding: 8px 2px; }
+.obj-empty { color: var(--muted); font-size: .88rem; padding: 6px 2px; }
+.obj-float { position: fixed; display: none; z-index: 9000; max-height: calc(100vh - 110px); overflow-y: auto; background: var(--panel); color: var(--text); border: 2px solid #7c3aed; border-radius: 16px; padding: 14px; box-shadow: 0 18px 50px rgba(15,23,42,.35); }
+.obj-float.open { display: block; }
+.obj-float .obj-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+.obj-float .obj-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.obj-step.s5 { background: #ede9fe; border-color: #8b5cf6; } .obj-step.s5 b { color: #6d28d9; }
+[data-theme="dark"] .obj-step.s5 { background: #4c1d95; border-color: #a78bfa; } [data-theme="dark"] .obj-step.s5 b { color: #ddd6fe; }
+.obj-ins-list { display: flex; flex-direction: column; gap: 8px; }
+.obj-ins { display: flex; align-items: flex-start; gap: 10px; background: var(--panel-warm); border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px; }
+.obj-ins p { flex: 1; font-size: .95rem; line-height: 1.55; white-space: pre-line; }
+.obj-n { background: #7c3aed; color: #fff; border-radius: 50%; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; font-size: .78rem; font-weight: 800; flex-shrink: 0; }
+.obj-lbl { display: block; font-size: .75rem; font-weight: 800; margin: 10px 0 3px; color: var(--muted); }
+.obj-lbl small { font-weight: 600; }
+.obj-float textarea, .obj-float input[type=text] { width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--panel-warm); color: var(--text); font: inherit; font-size: .9rem; resize: vertical; }
+.obj-hint { font-size: .75rem; color: var(--muted); margin-top: 8px; }
+.obj-chk { display: block; font-size: .82rem; font-weight: 700; margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -1031,10 +1057,9 @@
     <button class="btn btn-ghost" onclick="goHome()">← Volver al menú</button>
 
     <div class="floating-tabs">
-      <button class="tab-pill active" id="tabProducto" onclick="switchDetailTab('producto')">📦 Producto</button>
-      <button class="tab-pill randy" id="tabRandy" onclick="switchDetailTab('randy')">🎙️ Guion Randy</button>
-      <button class="tab-pill daniela" id="tabDaniela" onclick="switchDetailTab('daniela')">🎙️ Guion Daniela</button>
-      <button class="tab-pill" id="tabObj" onclick="switchDetailTab('objeciones')">🛡️ Objeciones comunes</button>
+      <button class="tab-pill randy active" id="tabRandy" onclick="switchDetailTab('randy')">🎙️ Lead Viejo (Guion Randy)</button>
+      <button class="tab-pill daniela" id="tabDaniela" onclick="switchDetailTab('daniela')">🎙️ Lead Nuevo (Guion Daniela)</button>
+      <button class="tab-pill" id="tabProducto" onclick="switchDetailTab('producto')">📦 Producto</button>
       <button class="tab-pill" id="tabManual" onclick="switchDetailTab('manual')">📘 Manual del vendedor</button>
     </div>
 
@@ -1054,18 +1079,13 @@
   </div>
 </div>
 
-<div class="obj-overlay" id="objModal" onclick="if(event.target===this)closeObjection()">
-  <div class="obj-card">
-    <div class="obj-head">
-      <div><span class="obj-tag" id="objTag"></span><h3 id="objTitle"></h3></div>
-      <button class="btn btn-ghost" onclick="closeObjection()">✖</button>
-    </div>
-    <div id="objBody"></div>
-    <div class="obj-actions">
-      <div style="display:flex;gap:8px;"><button class="btn btn-ghost" onclick="objStep(-1)">◀ Anterior</button><button class="btn btn-ghost" onclick="objStep(1)">Siguiente ▶</button></div>
-      <div style="display:flex;gap:8px;"><button class="btn btn-green" onclick="copyObjection()">📋 Copiar</button><button class="btn btn-ghost" onclick="closeObjection()">Cerrar</button></div>
-    </div>
+<div class="obj-float" id="objFloat">
+  <div class="obj-head">
+    <div><span class="obj-tag" id="objTag"></span><h3 id="objTitle"></h3></div>
+    <div style="display:flex;gap:6px;flex-shrink:0;"><button class="btn btn-ghost btn-xs" id="objEditBtn" onclick="objToEdit()" title="Editar textos">✏️ Editar</button><button class="btn btn-ghost btn-xs" onclick="objClose()" title="Cerrar">✖</button></div>
   </div>
+  <div id="objBody"></div>
+  <div class="obj-actions" id="objActions"></div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -1118,7 +1138,7 @@ DEFAULT_PRODUCTS.forEach(p => {
 let PRODUCTS = [];
 let activeCategory = "Todos";
 let selectedItemId = null;
-let activeTab = "producto"; // 'producto' | 'randy' | 'daniela'
+let activeTab = "randy"; // 'producto' | 'randy' | 'daniela'
 let isEditMode = false;
 let isEditingScript = false;
 let currentUser = null;
@@ -1245,6 +1265,7 @@ function startDataSync() {
   const db = firebase.database();
   productsRef = db.ref("productos");
   historyRef = db.ref("historial");
+  objStartSync(db);
 
   productsRef.on("value", (snap) => {
     const val = snap.val();
@@ -1272,6 +1293,7 @@ function startDataSync() {
 
 function stopDataSync() {
   if (productsRef) productsRef.off();
+  if (typeof objStopSync === "function") objStopSync();
   if (firebaseReady) firebase.database().ref(".info/connected").off();
   productsRef = null;
   historyRef = null;
@@ -1457,6 +1479,7 @@ function refreshCurrentView() {
 // 5. NAVEGACIÓN Y MODO EDICIÓN
 // ============================================================================
 function goHome() {
+  if (typeof objClose === "function") objClose();
   selectedItemId = null;
   isEditingScript = false;
   document.getElementById("detailView").style.display = "none";
@@ -1467,7 +1490,7 @@ function goHome() {
 
 function openProduct(itemId) {
   selectedItemId = itemId;
-  activeTab = "producto";
+  activeTab = "randy";
   isEditingScript = false;
   document.getElementById("catalogView").style.display = "none";
   document.getElementById("detailView").style.display = "block";
@@ -1477,6 +1500,7 @@ function openProduct(itemId) {
 }
 
 function switchDetailTab(tab) {
+  if (typeof objClose === "function") objClose();
   activeTab = tab;
   isEditingScript = false;
   updateTabButtons();
@@ -1488,7 +1512,6 @@ function updateTabButtons() {
   document.getElementById("tabRandy").classList.toggle("active", activeTab === "randy");
   document.getElementById("tabDaniela").classList.toggle("active", activeTab === "daniela");
   document.getElementById("tabManual").classList.toggle("active", activeTab === "manual");
-  document.getElementById("tabObj").classList.toggle("active", activeTab === "objeciones");
 }
 
 function toggleEditMode() {
@@ -1613,14 +1636,10 @@ function renderDetail() {
     } else {
       container.innerHTML = renderProductReadView(prod);
     }
-  } else if (activeTab === "objeciones") {
-    container.innerHTML = renderObjecionesView(prod);
   } else if (activeTab === "manual") {
     container.innerHTML = renderManualView();
   } else {
     container.innerHTML = renderScriptAndNotepadView(prod, activeTab);
-    loadNotepadData();
-    calcLoad();
   }
 }
 
@@ -1802,59 +1821,9 @@ function renderScriptAndNotepadView(prod, who) {
 
   return `
     <div class="script-workspace">
-      <!-- IZQUIERDA (DELGADO): BLOCK DE NOTAS DATOS DEL CLIENTE -->
-      <div class="notepad-panel">
-        <div class="panel-header">
-          <h3>📝 Datos del Cliente</h3>
-          <span style="font-size:0.72rem;color:var(--muted);font-weight:700;">Auto-guardado</span>
-        </div>
-
-        <div class="note-grid">
-          <div class="note-row">
-            <label>✔ Nombre completo:</label>
-            <input type="text" id="note_nombre" placeholder="Nombre y apellido" oninput="saveNotepadData()">
-          </div>
-          <div class="note-row">
-            <label>✔ Talla:</label>
-            <input type="text" id="note_talla" placeholder="S, M, L, XL / N/A" oninput="saveNotepadData()">
-          </div>
-          <div class="note-row">
-            <label>✔ Edad:</label>
-            <input type="text" inputmode="numeric" id="note_edad" placeholder="Ej. 45" oninput="saveNotepadData(); calcUpdate()">
-          </div>
-        </div>
-
-        <div class="notepad-actions">
-          <button class="btn btn-green" onclick="copyNotepadData()">📋 Copiar</button>
-          <button class="btn btn-danger" onclick="clearNotepadData()" title="Borra datos, calculadora y checklist para el siguiente cliente">🧹 Limpiar</button>
-        </div>
-
-        <div class='calc-wrap'>
-          <div class='panel-header'>
-            <h3>🧮 Calculadora de peso</h3>
-          </div>
-          <div class='calc-row'>
-            <label>Peso del cliente</label>
-            <div class='calc-inline'>
-              <input type='number' id='calcPeso' inputmode='decimal' step='any' min='0' placeholder='Ej. 180' oninput='calcUpdate()'>
-              <select id='calcPesoUnit' onchange='calcUpdate()'><option value='lb'>libras</option><option value='kg'>kilos</option></select>
-            </div>
-          </div>
-          <div class='calc-row'>
-            <label>Altura del cliente</label>
-            <div class='calc-inline'>
-              <select id='calcAltUnit' onchange='calcModeChange()'><option value='ft'>pies y pulgadas</option><option value='cm'>centímetros</option></select>
-            </div>
-            <div class='calc-inline' id='calcFtBox'>
-              <input type='number' id='calcFt' inputmode='decimal' step='any' min='0' placeholder='pies' oninput='calcUpdate()'>
-              <input type='number' id='calcIn' inputmode='decimal' step='any' min='0' placeholder='pulgadas' oninput='calcUpdate()'>
-            </div>
-            <div class='calc-inline' id='calcCmBox' style='display:none'>
-              <input type='number' id='calcCm' inputmode='decimal' step='any' min='0' placeholder='cm' oninput='calcUpdate()'>
-            </div>
-          </div>
-          <div id='calcResult'></div>
-        </div>
+      <!-- IZQUIERDA: BUSCADOR + OBJECIONES -->
+      <div class="notepad-panel obj-side">
+        ${renderObjPanel()}
       </div>
 
       <!-- DERECHA (ANCHO): GUION CON EDITOR ENRIQUECIDO -->
@@ -2529,7 +2498,6 @@ function clearCallTools() {
 // ===== 11. OBJECIONES COMUNES (respuestas ligadas al producto) =====
 const OBJ_GROUPS = ['💰 Precio y dinero', '⏳ Tiempo y postergación', '👥 Consultar con otros', '🤝 Confianza y dudas', '💳 Pago y envío', '🚪 Rechazo directo'];
 const OBJ_COLORS = ['#dc2626', '#d97706', '#7c3aed', '#0f766e', '#2563eb', '#475569'];
-let objProd = null, objGroup = -1, objCur = null;
 
 const OBJ_PERFIL = {
   'Control de Peso': { meta: 'bajar de peso y sentirte con más control', dolor: 'seguir con el mismo peso y la misma frustración', otros: 'tu pareja o tu familia', ing: true,
@@ -2827,69 +2795,325 @@ const OBJECIONES = [
     tip: 'Baja el ritmo, baja el tono y pide permiso. Si dice que no, despídete con amabilidad.' }) }
 ];
 
-function objProduct() {
-  return PRODUCTS.find((p) => String(p.item) === String(objProd)) || PRODUCTS[0];
+// ---- Objeciones nuevas (se suman a la lista base) ----
+OBJECIONES.push(
+  { id: 'notiempo', g: 1, t: 'No tengo tiempo', a: (c) => ({
+    s: 'Te entiendo, hoy todo el mundo anda con el tiempo justo. Voy directo para no quitarte más de un minuto.',
+    p: c.n + ' es para ' + c.meta + ' y hoy tiene la promoción: ' + c.pk + ' por ' + c.pr + '. Lo dejo listo en un par de minutos con tu tarjeta.',
+    q: '¿Tienes tu tarjeta cerca para dejarlo listo ahora?',
+    x: 'Si ahora de verdad no puedes, dime una hora exacta de hoy y te llamo.',
+    tip: 'Distingue tiempo real de excusa. Si es real, fija una hora exacta y anótala.' }) },
+  { id: 'decide', g: 2, t: 'No decido yo, decide otra persona', a: (c) => ({
+    s: 'Qué bien que tengas a alguien de confianza con quien decidir. Lo importante es que esa persona tenga toda la información.',
+    p: 'Hagámoslo fácil: me pasas con esa persona, o la ponemos en altavoz, y en un minuto le explico que ' + c.n + ' (' + c.pk + ' por ' + c.pr + ') es para ' + c.meta + '.',
+    q: '¿Esa persona está contigo ahora para explicárselo?',
+    x: '¿Qué crees que te diría? Resolvamos esa duda ahora mismo.',
+    tip: 'Averigua quién decide y si la duda es suya o de esa persona. Intenta incluirla en la misma llamada.' }) },
+  { id: 'noregistre', g: 3, t: 'Yo no me registré / está equivocado', a: (c) => ({
+    s: 'Gracias por avisarme. Es posible que no lo recuerdes: a veces se deja un número en una promoción y se olvida.',
+    p: 'Te cuento en 20 segundos por qué te llamo: es sobre ' + c.n + ', que es para ' + c.meta + '. Si no te interesa, lo dejamos aquí.',
+    q: '¿Me regalas 30 segundos y me dices si te interesa?',
+    x: 'Si prefieres que no te contactemos más, lo anoto ahora mismo.',
+    tip: 'No discutas ni inventes cómo se obtuvo el número. Si pide que no lo llamen más, respétalo y repórtalo según el procedimiento.' }) },
+  { id: 'nolisto', g: 1, t: 'No estoy list@', a: (c) => ({
+    s: 'Te entiendo, es importante sentirte listo(a) para algo así.',
+    p: 'No tienes que tener todo resuelto: ' + c.n + ' es para ' + c.meta + ' y hoy la promoción (' + c.pk + ') está en ' + c.pr + '. Lo hacemos simple, paso a paso.',
+    q: '¿Qué es lo que te falta para sentirte listo(a)? Si lo resolvemos ahora, ¿lo dejamos hoy?',
+    x: '¿Es por el precio, por el producto o por el momento?',
+    tip: 'Es una duda disfrazada: indaga qué falta (precio, confianza o tiempo). No aceptes "no estoy listo" sin preguntar.' }) }
+);
+
+// Las 10 básicas (en este orden) + título corto para el menú
+const OBJ_BASIC = ['nodinero', 'notiempo', 'trabajando', 'decide', 'consultar', 'caro', 'noregistre', 'sintarjeta', 'estafa', 'nolisto'];
+const OBJ_BT = { nodinero: 'No tengo dinero', notiempo: 'No tengo tiempo', trabajando: 'Estoy trabajando', decide: 'No decido yo, decide X persona', consultar: 'Debo consultarlo con X persona', caro: 'Está muy caro', noregistre: 'No me registré yo / está equivocado', sintarjeta: 'No tengo tarjeta', estafa: 'Desconfío', nolisto: 'No estoy list@' };
+
+// Dolor emocional + respuestas de "Sigue insistiendo" por objeción
+const OBJ_PLUS = {
+  nodinero: { d: (c) => 'Piensa en esto: ' + c.gancho + '. Y seguir con ' + c.dolor + ' también tiene un costo, no solo en dinero.',
+    i: (c) => [
+      'Te entiendo. Dime con sinceridad: si el dinero no fuera el problema, ¿' + c.n + ' es lo que buscas para ' + c.meta + '?',
+      'Hay dos formas fáciles de dejarlo listo: tarjeta de crédito o de débito. ¿Alguna tiene saldo disponible hoy?',
+      'Si la tarjeta no es opción, ¿te funciona Zelle desde tu banco? Lo dejamos listo en un par de minutos.',
+      'La promoción de hoy (' + c.pk + ' por ' + c.pr + ') no puedo asegurarte que siga mañana. ¿Qué sí podrías hoy?'] },
+  notiempo: { d: (c) => 'Justo por andar con poco tiempo: ' + c.gancho + '.',
+    i: (c) => [
+      'Son dos minutos y queda resuelto; después no tienes que volver a pensar en esto.',
+      'Si ahora de verdad no puedes, dime una hora exacta de hoy y te llamo. ¿A qué hora te queda bien?',
+      '¿Prefieres que lo dejemos aprobado ahora y te explico el resto con calma? ' + c.vp] },
+  trabajando: { d: (c) => 'Sé que tu tiempo vale, y justo por eso ' + c.gancho + '.',
+    i: (c) => [
+      'Te lo resumo en 30 segundos: ' + c.n + ' es para ' + c.meta + ', promoción ' + c.pk + ' por ' + c.pr + '. ¿Lo dejamos listo ahora?',
+      'Si estás en medio de algo, ¿a qué hora de tu descanso te llamo? Dame una hora exacta.',
+      'Dime solo si lo pagarías con tarjeta de crédito o de débito y yo me encargo del resto.'] },
+  decide: { d: (c) => 'Es para ti: eres tú quien vive con ' + c.dolor + ' y quien se beneficia con ' + c.meta + '.',
+    i: (c) => [
+      '¿Qué crees que te diría esa persona? Resolvamos esa duda ahora mismo.',
+      'Si esa persona estuviera de acuerdo, ¿tú lo quieres? Entonces lo dejamos hoy.',
+      'Dime a qué hora estás con esa persona hoy y te llamo en ese momento para explicárselo juntos.',
+      c.vp] },
+  consultar: { d: (c) => 'Es una decisión para ' + c.meta + ' y tú ya la estás considerando: no la dejes enfriar. ' + c.gancho.charAt(0).toUpperCase() + c.gancho.slice(1) + '.',
+    i: (c) => [
+      '¿Con quién lo vas a consultar? Si quieres, lo llamamos ahora y se lo explico yo.',
+      'Cuando alguien necesita consultar, casi siempre hay una duda. ¿Cuál es? Si la resolvemos, ¿decides hoy?',
+      'Si esa persona dijera que sí, ¿qué te falta para dejarlo listo hoy?'] },
+  caro: { d: (c) => 'Compáralo con el costo de ' + c.dolor + ': no resolverlo también se paga, todos los días.',
+    i: (c) => [
+      'Dime qué te parece caro: ¿el total o cómo pagarlo? Si es el total, la promoción ya lo mejora: ' + c.pk + ' por ' + c.pr + '.',
+      'Repartido en el tiempo que lo vas a usar, sale a muy poco por día.' + (c.ben ? ' Y lo que te llevas: ' + c.ben + '.' : ''),
+      'Es el mejor precio que manejo con la promoción de hoy. Si hay algo más que te frena además del precio, dímelo y lo vemos.'] },
+  noregistre: { d: (c) => 'Si alguna vez te ha preocupado ' + c.dolor + ', vale la pena que escuches esto 30 segundos.',
+    i: (c) => [
+      'Entiendo que no lo recuerdes; no hay compromiso por escuchar. ¿Te ha pasado lo de ' + c.dolor + '? Si es así, te cuento la promoción.',
+      'Si prefieres que no te contactemos más, lo anoto ahora mismo y lo respetamos.',
+      'Mucha gente deja su número en una promoción y se olvida. ¿Te cuento la promoción de hoy en 1 minuto?'] },
+  sintarjeta: { d: (c) => 'No dejes que un detalle de pago te quite ' + c.meta + '.',
+    i: (c) => [
+      '¿Tienes tarjeta de débito? También sirve para dejarlo listo.',
+      'Si no tienes tarjeta, ¿puedes usar Zelle desde tu banco? Lo dejamos listo en minutos.',
+      'Si ninguna de esas te funciona, cuéntame qué opciones tienes a tu alcance y vemos cuál puedo habilitarte.'] },
+  estafa: { d: (c) => 'Es normal desconfiar cuando algo te importa; lo que no queremos es que ' + c.dolor + ' siga igual por una duda que sí podemos resolver.',
+    i: (c) => [
+      'Haces bien en cuidarte. ¿Qué es lo que te da desconfianza exactamente?',
+      'El envío puede ser por USPS y lo retiras presentando tu identificación.',
+      'Puedes preguntarme todo lo que quieras antes de decidir. ¿Qué te daría más tranquilidad?'] },
+  nolisto: { d: (c) => 'A veces "no estar listo" es solo miedo a empezar, y mientras tanto ' + c.dolor + ' sigue igual.',
+    i: (c) => [
+      '¿Es por el precio, por el producto o por el momento? Dime y lo resolvemos.',
+      'Lo que hoy te falta para estar listo(a) casi siempre se resuelve con una explicación; yo te la doy ahora.',
+      'Si esperas a estar 100% listo(a), ' + c.gancho + '. Empezar hoy es el primer paso.'] }
+};
+
+// ===== Estado y almacenamiento (Firebase /objeciones + copia local) =====
+const OBJ_KEY = 'rd_obj_v1';
+let OBJ_OVR = {};
+try { OBJ_OVR = JSON.parse(localStorage.getItem(OBJ_KEY) || '{}') || {}; } catch (e) { OBJ_OVR = {}; }
+let objQuery = '', objCur = null, objView = 'main', objDraft = null, objRef = null, objMoreOpen = false;
+
+function objSaveLocal() { try { localStorage.setItem(OBJ_KEY, JSON.stringify(OBJ_OVR)); } catch (e) {} }
+function objProduct() { return PRODUCTS.find((p) => String(p.item) === String(selectedItemId)) || PRODUCTS[0] || {}; }
+function objNorm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+function objCustomList() {
+  return Object.keys(OBJ_OVR).filter((k) => /^custom_.+__all$/.test(k)).map((k) => ({ id: k.replace(/__all$/, ''), g: -1, t: OBJ_OVR[k].t || 'Sin título', custom: true }))
+    .sort((a, b) => a.id < b.id ? -1 : 1);
+}
+function objFind(id) {
+  if (objDraft && objDraft.id === id) return objDraft;
+  return OBJECIONES.find((o) => o.id === id) || objCustomList().find((o) => o.id === id) || null;
+}
+function objFill(t, c) {
+  return String(t == null ? '' : t).replace(/\{producto\}/gi, c.n).replace(/\{precio\}/gi, c.pr).replace(/\{promo\}/gi, c.pk).replace(/\{meta\}/gi, c.meta).replace(/\{dolor\}/gi, c.dolor);
+}
+function objTitle(o, prod) {
+  const k1 = OBJ_OVR[o.id + '__' + (prod && prod.item)], k2 = OBJ_OVR[o.id + '__all'];
+  return (k1 && k1.t) || (k2 && k2.t) || OBJ_BT[o.id] || o.t;
+}
+// Respuesta completa (base + ediciones)
+function objAnswer(o, prod, raw) {
+  const c = objCtx(prod);
+  let r = { s: '', d: '', p: '', q: '', i: [], tip: '' };
+  if (!o.custom && o.a) {
+    const a = o.a(c), pl = OBJ_PLUS[o.id];
+    r.s = a.s || ''; r.p = a.p || ''; r.q = a.q || ''; r.tip = a.tip || '';
+    r.d = pl && pl.d ? pl.d(c) : (c.dolor ? 'Piensa en ' + c.dolor + ': ' + c.gancho + '. ¿Realmente quieres seguir así?' : '');
+    r.i = pl && pl.i ? pl.i(c) : [a.x,
+      'Dime con honestidad: si ese punto se resolviera, ¿' + c.n + ' te interesaría?',
+      'Si hoy resolvemos ese punto y ' + c.n + ' te queda en ' + c.pr + ', ¿lo dejamos listo ahora?'].filter(Boolean);
+  }
+  [o.id + '__all', o.id + '__' + prod.item].forEach((k) => {
+    const v = OBJ_OVR[k]; if (!v) return;
+    ['s', 'd', 'p', 'q', 'tip'].forEach((f) => { if (typeof v[f] === 'string') r[f] = v[f]; });
+    if (typeof v.i === 'string') r.i = v.i.split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean);
+  });
+  if (!raw) { ['s', 'd', 'p', 'q', 'tip'].forEach((f) => { r[f] = objFill(r[f], c); }); r.i = r.i.map((x) => objFill(x, c)); }
+  r.hasOvr = !!(OBJ_OVR[o.id + '__all'] || OBJ_OVR[o.id + '__' + prod.item]);
+  return r;
 }
 
-function renderObjecionesView(prod) {
-  if (objProd == null || !PRODUCTS.some((p) => String(p.item) === String(objProd))) objProd = prod.item;
-  const cur = objProduct();
-  const c = objCtx(cur);
-  const prods = PRODUCTS.map((p) =>
-    '<button class="obj-prod' + (String(p.item) === String(objProd) ? ' active' : '') + '" data-item="' + escapeHtml(String(p.item)) + '" onclick="setObjProduct(this.dataset.item)">' + escapeHtml(p.nombre) + '</button>').join('');
-  const groups = ['<button class="obj-prod' + (objGroup === -1 ? ' active' : '') + '" onclick="setObjGroup(-1)">Todas (' + OBJECIONES.length + ')</button>']
-    .concat(OBJ_GROUPS.map((g, i) => '<button class="obj-prod' + (objGroup === i ? ' active' : '') + '" onclick="setObjGroup(' + i + ')">' + escapeHtml(g) + ' (' + OBJECIONES.filter((o) => o.g === i).length + ')</button>')).join('');
-  const chips = OBJECIONES.map((o, i) => ({ o, i })).filter((x) => objGroup === -1 || x.o.g === objGroup)
-    .map((x) => '<button class="obj-chip" style="--c:' + OBJ_COLORS[x.o.g] + '" onclick="openObjection(' + x.i + ')">' + escapeHtml(x.o.t) + '<small>' + escapeHtml(OBJ_GROUPS[x.o.g]) + '</small></button>').join('');
-  return '<div class="obj-wrap">' +
-    '<div class="obj-menu-title">1 · Producto de la llamada</div><div class="obj-products">' + prods + '</div>' +
-    '<div class="obj-menu-title">2 · Tipo de objeción</div><div class="obj-groups">' + groups + '</div>' +
-    '<div class="obj-menu-title">3 · Toca una objeción para ver la respuesta de ' + escapeHtml(cur.nombre) + ' (' + escapeHtml(c.pr) + ')</div>' +
-    '<div class="obj-grid">' + chips + '</div></div>';
+// ===== Panel izquierdo: buscador + menús =====
+function objItemBtn(o, prod) {
+  const g = o.g >= 0 ? o.g : -1;
+  const col = g >= 0 ? OBJ_COLORS[g] : '#7c3aed';
+  return '<button class="obj-item' + (objCur === o.id ? ' active' : '') + '" style="--c:' + col + '" data-id="' + escapeHtml(o.id) + '" onclick="openObjection(this.dataset.id)">' + escapeHtml(objTitle(o, prod)) + '</button>';
+}
+function renderObjList() {
+  const prod = objProduct();
+  const q = objNorm(objQuery.trim());
+  const customs = objCustomList();
+  const all = OBJ_BASIC.map((id) => OBJECIONES.find((o) => o.id === id)).filter(Boolean)
+    .concat(customs, OBJECIONES.filter((o) => OBJ_BASIC.indexOf(o.id) < 0));
+  if (q) {
+    const hits = all.filter((o) => {
+      let hay = objNorm(objTitle(o, prod) + ' ' + o.t + ' ' + (o.g >= 0 ? OBJ_GROUPS[o.g] : ''));
+      if (hay.indexOf(q) >= 0) return true;
+      const a = objAnswer(o, prod);
+      return objNorm([a.s, a.d, a.p, a.q].join(' ')).indexOf(q) >= 0;
+    });
+    if (!hits.length) return '<p class="obj-empty">Sin resultados para “' + escapeHtml(objQuery) + '”.</p><button class="btn btn-add" style="width:100%" onclick="newObjection(objQuery)">➕ Crear esta objeción</button>';
+    return '<div class="obj-sec">Resultados (' + hits.length + ')</div>' + hits.map((o) => objItemBtn(o, prod)).join('');
+  }
+  const rest = OBJECIONES.filter((o) => OBJ_BASIC.indexOf(o.id) < 0);
+  return '<div class="obj-sec">⭐ Básicas</div>' +
+    OBJ_BASIC.map((id) => OBJECIONES.find((o) => o.id === id)).filter(Boolean).map((o) => objItemBtn(o, prod)).join('') +
+    (customs.length ? '<div class="obj-sec">✍️ Mis objeciones</div>' + customs.map((o) => objItemBtn(o, prod)).join('') : '') +
+    '<details class="obj-more"' + (objMoreOpen ? ' open' : '') + ' ontoggle="objMoreOpen=this.open"><summary>Más objeciones (' + rest.length + ')</summary>' +
+    OBJ_GROUPS.map((gn, gi) => {
+      const l = rest.filter((o) => o.g === gi);
+      return l.length ? '<div class="obj-sec">' + escapeHtml(gn) + '</div>' + l.map((o) => objItemBtn(o, prod)).join('') : '';
+    }).join('') + '</details>';
+}
+function renderObjPanel() {
+  return '<div class="panel-header"><h3>🛡️ Objeciones</h3><button class="btn btn-add btn-xs" onclick="newObjection(\'\')">➕ Nueva</button></div>' +
+    '<input type="search" class="obj-search" id="objSearch" placeholder="🔍 Buscar objeción o palabra…" value="' + escapeHtml(objQuery) + '" oninput="objSearchInput(this.value)">' +
+    '<div id="objList">' + renderObjList() + '</div>';
+}
+function objSearchInput(v) { objQuery = v; const l = byId('objList'); if (l) l.innerHTML = renderObjList(); }
+function objRefreshList() { const l = byId('objList'); if (l) l.innerHTML = renderObjList(); }
+
+// ===== Ventana flotante =====
+function objPlace() {
+  const f = byId('objFloat'); if (!f) return;
+  const sp = document.querySelector('.script-panel');
+  const sp0 = document.querySelector('.script-panel');
+  const top = Math.max(70, Math.min(220, sp0 ? sp0.getBoundingClientRect().top : 92));
+  f.style.top = top + 'px'; f.style.maxHeight = 'calc(100vh - ' + (top + 14) + 'px)';
+  if (window.innerWidth <= 920 || !sp) { f.style.left = '10px'; f.style.right = '10px'; f.style.width = 'auto'; return; }
+  const r = sp.getBoundingClientRect();
+  const w = Math.min(660, Math.max(320, r.width - 16));
+  f.style.right = 'auto'; f.style.width = w + 'px';
+  f.style.left = Math.max(10, r.left + (r.width - w) / 2) + 'px';
+}
+function objShow() { const f = byId('objFloat'); objPlace(); f.classList.add('open'); f.scrollTop = 0; }
+function objStepHtml(cls, title, text) {
+  return text ? '<div class="obj-step ' + cls + '"><b>' + title + '</b><p>' + escapeHtml(text) + '</p></div>' : '';
+}
+function objRender() {
+  const f = byId('objFloat'); if (!f) return;
+  const o = objFind(objCur);
+  if (!o) { objClose(); return; }
+  const prod = objProduct();
+  const tag = byId('objTag'), title = byId('objTitle'), body = byId('objBody'), act = byId('objActions');
+  tag.textContent = (o.custom ? '✍️ Mía' : OBJ_GROUPS[o.g]) + ' · ' + prod.nombre;
+  const ttl = objTitle(o, prod);
+  if (objView === 'edit') { objRenderEdit(o, prod); return; }
+  const a = objAnswer(o, prod);
+  byId('objEditBtn').style.display = '';
+  if (objView === 'insist') {
+    title.textContent = '🔁 Sigue insistiendo: “' + ttl + '”';
+    body.innerHTML = a.i.length
+      ? '<div class="obj-ins-list">' + a.i.map((t, n) => '<div class="obj-ins"><span class="obj-n">' + (n + 1) + '</span><p>' + escapeHtml(t) + '</p><button class="btn btn-ghost btn-xs" title="Copiar" onclick="objCopyIns(' + n + ')">📋</button></div>').join('') + '</div>'
+      : '<p class="obj-empty">Aún no hay respuestas aquí. Toca ✏️ Editar y escribe una por párrafo.</p>';
+    act.innerHTML = '<button class="btn btn-ghost" onclick="objSetView(\'main\')">← Volver a la respuesta</button><button class="btn btn-ghost" onclick="objClose()">Cerrar</button>';
+  } else {
+    title.textContent = '“' + ttl + '”';
+    const empty = !(a.s || a.d || a.p || a.q);
+    body.innerHTML = empty ? '<p class="obj-empty">Esta objeción aún no tiene texto. Toca ✏️ Editar para escribirlo.</p>' :
+      objStepHtml('s1', '1 · VALIDAR Y SENSIBILIZAR', a.s) + objStepHtml('s5', '2 · ATACAR DOLOR EMOCIONAL', a.d) +
+      objStepHtml('s2', '3 · OFRECER LA SOLUCIÓN', a.p) + objStepHtml('s3', '4 · PREGUNTA DE CIERRE', a.q) +
+      (a.tip ? '<div class="obj-tip">💡 <b>Para ti:</b> ' + escapeHtml(a.tip) + '</div>' : '');
+    act.innerHTML = '<button class="btn btn-add" onclick="objSetView(\'insist\')">🔁 Sigue insistiendo</button>' +
+      '<div style="display:flex;gap:8px"><button class="btn btn-green" onclick="objCopy()">📋 Copiar</button><button class="btn btn-ghost" onclick="objClose()">Cerrar</button></div>';
+  }
+}
+function objSetView(v) { objView = v; objRender(); const f = byId('objFloat'); if (f) f.scrollTop = 0; }
+function openObjection(id) {
+  if (objDraft && objDraft.id !== id) objDraft = null;
+  objCur = id; objView = 'main'; objRender(); objShow(); objRefreshList();
+}
+function objClose() {
+  const f = byId('objFloat'); if (f) f.classList.remove('open');
+  objDraft = null; objView = 'main'; objCur = null; objRefreshList();
+}
+function objCopyText(t) {
+  const done = () => showToast('Copiado');
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, done); else done();
+}
+function objCopy() { const o = objFind(objCur); if (!o) return; const a = objAnswer(o, objProduct()); objCopyText([a.s, a.d, a.p, a.q].filter(Boolean).join('\n\n')); }
+function objCopyIns(n) { const o = objFind(objCur); if (!o) return; const a = objAnswer(o, objProduct()); objCopyText(a.i[n] || ''); }
+
+// ===== Edición =====
+function objToEdit() { objView = 'edit'; objRender(); }
+function objField(id, label, val, rows, hint) {
+  return '<label class="obj-lbl">' + label + (hint ? ' <small>' + hint + '</small>' : '') + '</label><textarea id="' + id + '" rows="' + rows + '">' + escapeHtml(val) + '</textarea>';
+}
+function objRenderEdit(o, prod) {
+  const a = objAnswer(o, prod, true);
+  byId('objEditBtn').style.display = 'none';
+  byId('objTitle').textContent = o.custom && !objTitle(o, prod) ? 'Nueva objeción' : '✏️ Editar objeción';
+  const isNew = !!objDraft;
+  byId('objBody').innerHTML =
+    '<label class="obj-lbl">Título de la objeción</label><input type="text" id="oe_t" value="' + escapeHtml(isNew ? (objDraft.t || '') : objTitle(o, prod)) + '" placeholder="Ej. Mi esposo no me deja">' +
+    objField('oe_s', '1 · Validar y sensibilizar', a.s, 3) + objField('oe_d', '2 · Atacar dolor emocional', a.d, 3) +
+    objField('oe_p', '3 · Ofrecer la solución', a.p, 4) + objField('oe_q', '4 · Pregunta de cierre', a.q, 2) +
+    objField('oe_i', '🔁 Sigue insistiendo', a.i.join('\n\n'), 8, '(una respuesta por párrafo; separa con una línea en blanco)') +
+    objField('oe_tip', '💡 Nota para ti (opcional)', a.tip, 2) +
+    '<p class="obj-hint">Puedes escribir {producto}, {precio}, {promo}, {meta} y {dolor}: se cambian solos según el producto.</p>' +
+    (o.custom ? '' : '<label class="obj-chk"><input type="checkbox" id="oe_all"> Aplicar a todos los productos (si no, solo a ' + escapeHtml(prod.nombre) + ')</label>');
+  byId('objActions').innerHTML = '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-add" onclick="objSaveEdit()">💾 Guardar</button><button class="btn btn-ghost" onclick="objCancelEdit()">Cancelar</button></div>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap">' + (!o.custom && a.hasOvr ? '<button class="btn btn-ghost" onclick="objRestore()">↩ Restaurar original</button>' : '') +
+    (o.custom && !isNew ? '<button class="btn btn-danger" onclick="objDelete()">🗑 Eliminar</button>' : '') + '</div>';
+}
+function objCancelEdit() { if (objDraft) { objClose(); } else { objView = 'main'; objRender(); } }
+function objWrite(key, val) {
+  if (val === null) delete OBJ_OVR[key]; else OBJ_OVR[key] = val;
+  objSaveLocal();
+  try { if (typeof firebase !== 'undefined' && firebase.apps && firebase.apps.length && currentUser) firebase.database().ref('objeciones/' + key).set(val).catch(() => showToast('No se pudo guardar en la nube')); } catch (e) {}
+}
+function objSaveEdit() {
+  const o = objFind(objCur); if (!o) return;
+  const prod = objProduct();
+  const v = (id) => (byId(id) ? byId(id).value.trim() : '');
+  const val = { t: v('oe_t'), s: v('oe_s'), d: v('oe_d'), p: v('oe_p'), q: v('oe_q'), i: v('oe_i'), tip: v('oe_tip'), ts: Date.now() };
+  if (!val.t) { showToast('Escribe un título'); return; }
+  if (o.custom) {
+    objWrite(o.id + '__all', val);
+    objDraft = null;
+  } else {
+    const all = byId('oe_all') && byId('oe_all').checked;
+    if (all) { objWrite(o.id + '__all', val); if (OBJ_OVR[o.id + '__' + prod.item]) objWrite(o.id + '__' + prod.item, null); }
+    else objWrite(o.id + '__' + prod.item, val);
+  }
+  showToast('Objeción guardada');
+  objView = 'main'; objRender(); objRefreshList();
+}
+function objRestore() {
+  const o = objFind(objCur); if (!o) return;
+  const prod = objProduct();
+  if (!confirm('¿Volver al texto original de esta objeción?')) return;
+  objWrite(o.id + '__all', null); objWrite(o.id + '__' + prod.item, null);
+  showToast('Texto original restaurado'); objView = 'main'; objRender(); objRefreshList();
+}
+function objDelete() {
+  const o = objFind(objCur); if (!o || !o.custom) return;
+  if (!confirm('¿Eliminar esta objeción?')) return;
+  objWrite(o.id + '__all', null); objClose(); showToast('Objeción eliminada');
+}
+function newObjection(title) {
+  objDraft = { id: 'custom_' + Date.now(), g: -1, t: String(title || ''), custom: true };
+  objCur = objDraft.id; objView = 'edit'; objRender(); objShow();
+  const t = byId('oe_t'); if (t) t.focus();
 }
 
-function setObjProduct(item) { objProd = item; renderDetail(); }
-function setObjGroup(i) { objGroup = i; renderDetail(); }
-
-function objList() { return OBJECIONES.map((o, i) => i).filter((i) => objGroup === -1 || OBJECIONES[i].g === objGroup); }
-
-function openObjection(i) {
-  const o = OBJECIONES[i];
-  if (!o) return;
-  objCur = i;
-  const p = objProduct();
-  const a = o.a(objCtx(p));
-  byId('objTag').textContent = OBJ_GROUPS[o.g] + ' · ' + p.nombre;
-  byId('objTitle').textContent = '“' + o.t + '”';
-  let h = '<div class="obj-step s1"><b>1 · SENSIBILIZA (qué decir primero)</b><p>' + escapeHtml(a.s) + '</p></div>' +
-    '<div class="obj-step s2"><b>2 · PROPUESTA CONCRETA</b><p>' + escapeHtml(a.p) + '</p></div>';
-  if (a.q) h += '<div class="obj-step s3"><b>3 · PREGUNTA DE CIERRE</b><p>' + escapeHtml(a.q) + '</p></div>';
-  if (a.x) h += '<div class="obj-step s4"><b>SI INSISTE</b><p>' + escapeHtml(a.x) + '</p></div>';
-  if (a.tip) h += '<div class="obj-tip">💡 <b>Para ti:</b> ' + escapeHtml(a.tip) + '</div>';
-  byId('objBody').innerHTML = h;
-  byId('objModal').classList.add('open');
+// Sincronización en vivo
+function objStartSync(db) {
+  objRef = db.ref('objeciones');
+  objRef.on('value', (snap) => {
+    OBJ_OVR = snap.val() || {}; objSaveLocal();
+    objRefreshList();
+    const f = byId('objFloat');
+    if (f && f.classList.contains('open') && objView !== 'edit') objRender();
+  }, () => {});
 }
+function objStopSync() { if (objRef) objRef.off(); objRef = null; }
 
-function objStep(dir) {
-  const l = objList();
-  if (!l.length) return;
-  let pos = l.indexOf(objCur);
-  pos = pos < 0 ? 0 : (pos + dir + l.length) % l.length;
-  openObjection(l[pos]);
-}
-
-function copyObjection() {
-  const o = OBJECIONES[objCur];
-  if (!o) return;
-  const a = o.a(objCtx(objProduct()));
-  const txt = [a.s, a.p, a.q].filter(Boolean).join('\n\n');
-  const done = () => showToast('Respuesta copiada');
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, done);
-  else done();
-}
-
-function closeObjection() { const m = byId('objModal'); if (m) m.classList.remove('open'); }
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeObjection(); });
+// Cerrar al hacer clic fuera (no cierra mientras editas, para no perder texto)
+document.addEventListener('mousedown', (e) => {
+  const f = byId('objFloat');
+  if (!f || !f.classList.contains('open') || objView === 'edit') return;
+  if (f.contains(e.target) || (e.target.closest && e.target.closest('.obj-item, .obj-side .btn'))) return;
+  objClose();
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && objView !== 'edit') objClose(); });
+window.addEventListener('resize', () => { const f = byId('objFloat'); if (f && f.classList.contains('open')) objPlace(); });
 
 // Inicialización
 applyTheme(localStorage.getItem("rd_theme") === "dark" ? "dark" : "light");
